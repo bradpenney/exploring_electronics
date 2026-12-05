@@ -273,6 +273,10 @@ The same squares make mains voltage brutal on small resistances. By P = V²/R, a
 
 ---
 
+--8<-- "snippets/anki/ohms_law.md"
+
+---
+
 ## What's Next
 
 With Ohm's Law and power in hand, **[Open Circuits, Short Circuits, and Fuses](open_short_fuses.md)** looks at what happens when a circuit goes wrong, and how a fuse stops a fault from becoming a fire.

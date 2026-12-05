@@ -47,6 +47,19 @@ This site has no tiers and no paywall — it's organized purely by **topic**: th
 
 **Development phases:** No fixed phase order — build out topics as interest allows. Start each topic with a Beginner article before going deeper into it.
 
+## Flashcards: Per-Article Anki Decks (Brad, 2026-12-05)
+
+Each article can end with its own small Anki deck, built by the shared builder in `../exploring_toolkit` (its README has the full rules). A reader adds an article's cards when they finish it, so their deck grows article by article. There is **no all-in-one deck**.
+
+- **Card source:** `anki/articles/<slug>.py` (an `ARTICLE` plus `cards()`); site settings in `anki/site.toml`. Pilot: `ohms_law`.
+- **Build:** from `../exploring_toolkit`, `poetry run exploring-toolkit anki build ../exploring_electronics --dry-run`, then without `--dry-run`. It writes `docs/downloads/<slug>.apkg` and the generated block `snippets/anki/<slug>.md`. Never hand-edit the block.
+- **Placement:** the article includes the block with `--8<-- "snippets/anki/<slug>.md"` between its Quick Recap and What's Next, separated by `---` rules.
+- **Same bar as the article, same edit:** when an article changes, its cards change with it. Concept cards in the article's own words; problem cards computed answer-first in exact numbers and checked a second way, with values in the article's realistic ranges.
+- **Frozen once shipped:** `model_id`, `guid_namespace`, topic names, a published article's slug and title, card keys. Only ever raise a `variants` count.
+- **As few cards as the article's ideas need, usually 10 to 15; never more than 20** (Brad, 2026-12-05; the builder enforces 20). One concept card per idea a reader should still know in six months, one problem card per calculation the article actually teaches. A reader adds every article's deck, and daily reviews run at roughly ten times the new cards per day, so each card has to earn its place. Pilots: ohms_law 14, decibels 13.
+- **Retrofit over time**, article by article; `poetry run exploring-toolkit anki status ../exploring_electronics` lists which pages have decks.
+- The guide page is `docs/tools/flashcards.md` (Practical Tools).
+
 ## Important Preferences
 
 **Git Operations**: The user handles all git operations (commits, pushes, etc.) themselves. Do not commit or push changes.
@@ -345,8 +358,9 @@ Tone varies by each article's difficulty tag. See **Audience and Difficulty Tags
 4. Safety warnings where appropriate
 5. Practice exercises with expandable solutions (`??? question`)
 6. Quick Recap / Key Takeaways
-7. What's Next — progression to next article
-8. Further Reading — organized by category
+7. Flashcards — the generated Anki block (see Flashcards above), once the article has a card source
+8. What's Next — progression to next article
+9. Further Reading — organized by category
 
 ---
 

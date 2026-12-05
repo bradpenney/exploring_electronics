@@ -1,0 +1,21 @@
+# Exploring Electronics flashcard settings, read by the shared builder
+# (source_code/exploring_toolkit: `poetry run exploring-toolkit anki build ../exploring_electronics`).
+# FROZEN once a deck ships: model_id, guid_namespace, every topic name, and each
+# published article's title in its card source. Changing one makes re-imports
+# duplicate cards or lose learners' review history.
+name = "Exploring Electronics"
+url = "https://electronics.bradpenney.io"
+model_id = 1765000101
+guid_namespace = "exploring-electronics"
+tag_prefix = "ExploringElectronics"
+guide_page = "tools/flashcards.md"
+# Nav topics, in nav order.
+topics = [
+    "Circuit Foundations",
+    "Reading Circuits",
+    "Components",
+    "Microcontrollers",
+    "Communication",
+    "Power",
+    "Practical Tools",
+]

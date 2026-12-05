@@ -2,3 +2,6 @@
 *.ipynb*
 site/*
 .cache/
+
+# Draft flashcard decks (exploring_toolkit); never deployed
+anki/out/
