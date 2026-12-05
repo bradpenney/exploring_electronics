@@ -32,3 +32,10 @@ schemdraw = "^0.23"
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+# Flashcard decks: the shared builder, pinned to a release (bump the tag to upgrade).
+[tool.poetry.group.anki]
+optional = true
+
+[tool.poetry.group.anki.dependencies]
+exploring-toolkit = { git = "https://github.com/bradpenney/exploring_toolkit.git", tag = "v0.1.0" }

@@ -52,12 +52,12 @@ This site has no tiers and no paywall — it's organized purely by **topic**: th
 Each article can end with its own small Anki deck, built by the shared builder in `../exploring_toolkit` (its README has the full rules). A reader adds an article's cards when they finish it, so their deck grows article by article. There is **no all-in-one deck**.
 
 - **Card source:** `anki/articles/<slug>.py` (an `ARTICLE` plus `cards()`); site settings in `anki/site.toml`. Pilot: `ohms_law`.
-- **Build:** from `../exploring_toolkit`, `poetry run exploring-toolkit anki build ../exploring_electronics --dry-run`, then without `--dry-run`. It writes `docs/downloads/<slug>.apkg` and the generated block `snippets/anki/<slug>.md`. Never hand-edit the block.
+- **Build:** `poetry install --with anki` once (the toolkit is pinned to a release tag in `pyproject.toml`), then `poetry run exploring-toolkit anki build . --dry-run`, then without `--dry-run`. CI runs `exploring-toolkit anki check .` and fails the deploy if a deck or block is stale. It writes `docs/downloads/<slug>.apkg` and the generated block `snippets/anki/<slug>.md`. Never hand-edit the block.
 - **Placement:** the article includes the block with `--8<-- "snippets/anki/<slug>.md"` between its Quick Recap and What's Next, separated by `---` rules.
 - **Same bar as the article, same edit:** when an article changes, its cards change with it. Concept cards in the article's own words; problem cards computed answer-first in exact numbers and checked a second way, with values in the article's realistic ranges.
 - **Frozen once shipped:** `model_id`, `guid_namespace`, topic names, a published article's slug and title, card keys. Only ever raise a `variants` count.
 - **As few cards as the article's ideas need, usually 10 to 15; never more than 20** (Brad, 2026-12-05; the builder enforces 20). One concept card per idea a reader should still know in six months, one problem card per calculation the article actually teaches. A reader adds every article's deck, and daily reviews run at roughly ten times the new cards per day, so each card has to earn its place. Pilots: ohms_law 14, decibels 13.
-- **Retrofit over time**, article by article; `poetry run exploring-toolkit anki status ../exploring_electronics` lists which pages have decks.
+- **Retrofit over time**, article by article; `poetry run exploring-toolkit anki status .` lists which pages have decks.
 - The guide page is `docs/tools/flashcards.md` (Practical Tools).
 
 ## Important Preferences

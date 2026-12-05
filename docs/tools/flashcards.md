@@ -56,4 +56,4 @@ Re-importing is always safe. Every card has a permanent identity, so if an artic
 
 Anki introduces a limited number of new cards each day, 20 by default. That limit controls how fast the deck grows in your reviews, whatever its size. If daily reviews start taking longer than you want, lower the new-card limit in the deck's options. A large collection still means a short daily session, because Anki only shows the cards that are due.
 
-The cards are free for non-commercial use.
+The cards are free for non-commercial use. Several Exploring sites carry flashcards, and one Anki collection holds them all; [Flashcards on bradpenney.io](https://bradpenney.io/flashcards) covers installing Anki, syncing between devices, and keeping several sites' decks side by side.

@@ -30,5 +30,7 @@ jobs:
           restore-keys: |
             mkdocs-material-
       - run: pipx install poetry
-      - run: poetry install
+      - run: poetry install --with anki
+      # Fail before deploying if a card source changed without rebuilding its deck.
+      - run: poetry run exploring-toolkit anki check .
       - run: poetry run mkdocs gh-deploy --force
