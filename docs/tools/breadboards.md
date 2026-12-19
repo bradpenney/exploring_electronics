@@ -15,7 +15,7 @@ A breadboard removes all of that. Push components into holes, connect them with 
 
 A full-size 830-point breadboard costs $5–15 and will last years. It's the first thing to buy alongside any microcontroller kit.
 
-![A full-size solderless breadboard in portrait orientation. Power rails run along each long edge. The center gap divides the component area into two halves, with columns a–e on the left and columns f–j on the right.](../images/breadboard_full.svg){ .breadboard-crop }
+![A full-size solderless breadboard in portrait orientation. Power rails run along each long edge. The centre gap divides the component area into two halves, with columns a–e on the left and columns f–j on the right.](../images/breadboard_full.svg){ .breadboard-crop }
 
 <p style="text-align: center; font-size: 0.75rem; color: var(--md-default-fg-color--light);">A full-size breadboard. Partial image: Giacomo Alessandroni, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
 
@@ -38,7 +38,7 @@ The internal connection pattern:
 
 Inside the board, each row of five holds a metal clip. Anything inserted into `a5`, `b5`, `c5`, `d5`, or `e5` touches the same clip, so they're all one electrical **node**. `f5` through `j5` are a separate clip on the other side of the gap.
 
-The center gap is designed for components that intentionally span it. Integrated circuits (ICs), small chips with a row of pins on each side, are the most common example: one row lands in columns `a–e`, the other in columns `f–j`, keeping both sides electrically separate. Tactile switches are designed the same way. So the rule is to know whether a component is meant to span the gap.
+The centre gap is designed for components that intentionally span it. Integrated circuits (ICs), small chips with a row of pins on each side, are the most common example: one row lands in columns `a–e`, the other in columns `f–j`, keeping both sides electrically separate. Tactile switches are designed the same way. So the rule is to know whether a component is meant to span the gap.
 
 ---
 
@@ -50,6 +50,8 @@ The red and blue strips along each long edge are the power rails. Unlike the com
 - **`−` rail** (blue stripe): ground, 0V reference
 
 Connect power once to the rails, then use short jumper wires to bring it into the component area wherever you need it.
+
+A breadboard is for low-voltage, low-current circuits. The spring clips have a rating: BusBoard's BB830, for example, is [rated at 36 volts and 2 amps](https://www.busboard.com/BB830), and unbranded boards often publish no rating at all. Never put mains wiring on one. The long parallel clips also add capacitance between neighbouring rows, which upsets radio-frequency circuits; those are built on a printed or soldered board instead.
 
 !!! warning "The Rail Break"
     Many breadboards, especially full-size 830-point boards, have a **break in the middle of each power rail**, often marked by a gap in the red and blue lines. The two halves are **not connected**. A multimeter in continuity mode settles it: probe from one end of the `+` rail to the other, and no beep means a break ([Open Circuits, Short Circuits, and Fuses](../open_short_fuses.md#continuity-testing-for-a-complete-path) explains the continuity test).
@@ -73,9 +75,11 @@ Notice the jumper wires carrying power and ground from the Arduino into the rail
 
 ## Common Mistakes
 
-??? warning "Bridging the center gap with a component"
+Most breadboard faults come down to five mistakes.
 
-    There's no connection across the channel. ICs and tactile switches are designed to span it; a resistor or LED usually isn't. An LED with one leg on each side lands in two separate nodes, so it isn't connected to anything else in either row the way you meant.
+??? warning "Assuming the two halves of a row are connected"
+
+    There's no connection across the centre gap: `e10` and `f10` are separate nodes. A component can span the gap perfectly well (each leg joins its own row, which is how ICs and tactile switches are meant to sit), but nothing else crosses it. A wire in `a10` and a wire in `j10` aren't connected, however much the shared row number suggests they are. Add a jumper when a signal needs to cross.
 
 ??? warning "Off-by-one row"
 
@@ -119,7 +123,9 @@ Notice the jumper wires carrying power and ground from the Arduino into the rail
 
     ??? tip "Solution"
 
-        The LED straddles the center gap. `e10` and `f10` are on opposite sides, and the gap between columns `e` and `f` breaks the row. Both LED legs need to land on the same side of the gap. Move the LED so both legs are in `a10`–`e10` or `f10`–`j10`, then connect to the other side with a jumper if the circuit requires it.
+        The LED's cathode has nowhere to go. The LED itself is placed correctly: spanning the gap puts the anode in the left half of row 10 (with the resistor) and the cathode in the right half, two separate nodes, which is exactly what an LED needs. But nothing else sits in `f10`–`j10`, so current has no path back to ground. Add a jumper from any free hole in that half (say `j10`) to the `−` rail.
+
+        Moving both legs into `a10`–`e10` would be the real mistake: both legs in one node shorts the LED out, so it never lights.
 
 ??? question "Rail break diagnosis"
 
@@ -139,7 +145,7 @@ Notice the jumper wires carrying power and ground from the Arduino into the rail
 
     ---
 
-    Holes `a–e` in a row are connected. Holes `f–j` in the same row are a separate node. The center gap separates the two halves.
+    Holes `a–e` in a row are connected. Holes `f–j` in the same row are a separate node. The centre gap separates the two halves.
 
 -   **Power Rails**
 
@@ -147,7 +153,7 @@ Notice the jumper wires carrying power and ground from the Arduino into the rail
 
     Red `+` and blue `−` strips run the length of the board. Watch for a break in the middle, and bridge it with a jumper if your circuit spans both halves.
 
--   **Center Gap**
+-   **Centre Gap**
 
     ---
 

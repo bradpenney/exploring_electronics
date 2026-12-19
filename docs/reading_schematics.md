@@ -19,7 +19,7 @@ This article teaches you that language: the handful of symbols you'll meet first
 
 ## Why Schematics Exist
 
-Picture a photograph of a finished breadboard: a dozen jumper wires crossing each other, components at odd angles, half of them hidden behind the others. Now try to answer a simple question from it: *is this resistor connected to the positive rail or the negative one?* It means squinting and tracing wires with a finger, and still possibly getting it wrong.
+Picture a photograph of a finished breadboard: a dozen jumper wires crossing each other, components at odd angles, half of them hidden behind the others. Now try to answer a simple question from it: *is this resistor connected to the positive rail or the negative one?* (A rail is a supply line that many parts connect to.) It means squinting and tracing wires with a finger, and still possibly getting it wrong.
 
 A schematic removes all of that. It uses a fixed symbol for each component and clean straight lines for the connections between them. The layout on the page has nothing to do with the layout on the bench: a resistor drawn on the left might sit on the right of the breadboard. What the schematic promises is only this: **if two things are joined by a line, they are electrically connected.** That single guarantee is what makes a circuit readable.
 
@@ -27,11 +27,11 @@ A schematic removes all of that. It uses a fixed symbol for each component and c
 
 ## The Symbols You'll Meet First
 
-Electronics has hundreds of symbols, but you only need a dozen to read almost any beginner circuit. Here are the ones worth memorising:
+Electronics has hundreds of symbols, but a dozen cover almost any beginner circuit, so knowing these twelve on sight means most schematics read at a glance instead of with a lookup chart:
 
 <figure markdown>
   ![A reference chart of common schematic symbols: resistor, capacitor, polarized capacitor, LED, diode, battery, switch, pushbutton, potentiometer, inductor, NPN transistor, and ground, each shown with its standard symbol and name.](images/schematics/symbol_reference.svg){ width="640" }
-  <figcaption>The dozen symbols that cover most beginner circuits. Learn to recognise these and you can read the majority of schematics you'll meet.</figcaption>
+  <figcaption>The dozen symbols that cover most beginner circuits, and the majority of schematics you'll meet.</figcaption>
 </figure>
 
 It helps to group them by what they do.
@@ -68,7 +68,7 @@ It helps to group them by what they do.
 
     - **Diode** (a triangle pointing into a bar): current flows one way only, in the triangle-to-bar direction ([how diodes work](diodes_and_leds.md))
     - **LED**: a diode that emits light, shown by the two arrows
-    - **Transistor** (the symbol with three legs): an electronic switch or amplifier; just recognise it for now
+    - **Transistor** (the symbol with three legs): an electronic switch or amplifier; just recognize it for now
 
 </div>
 
@@ -77,7 +77,7 @@ It helps to group them by what they do.
 
 ### More Symbols You'll Meet
 
-The Circuit Foundations articles add a second set: meters, an AC source, protection, and the transformer. One more is worth knowing early. Drawings made to the international IEC standard, common in Europe and in plenty of Canadian and textbook material, draw a resistor as a plain **rectangle** instead of a zig-zag. Both mean exactly the same thing.
+The Circuit Foundations articles add a second set: meters, an AC source, protection, and the transformer. One more is worth knowing early. Drawings made to the international IEC standard (from the International Electrotechnical Commission), common in Europe and in plenty of Canadian and textbook material, draw a resistor as a plain **rectangle** instead of a zig-zag. Both mean exactly the same thing.
 
 <figure markdown>
   ![A second reference chart: the IEC rectangle resistor, a variable resistor with an arrow through it, a fuse, a single cell, an AC source drawn as a circle with a sine wave, a lamp drawn as a circle with a loop, a voltmeter, ammeter, and ohmmeter drawn as circles marked V, A, and omega, and an iron-core transformer drawn as two coils either side of parallel lines.](images/schematics/symbol_reference_more.svg){ width="640" }
@@ -119,7 +119,7 @@ Read it the way current flows: start at the battery's **positive terminal** (the
 
 1. Current leaves the positive terminal and travels along the top wire.
 2. It reaches the **330 Ω resistor**, which limits how much current can flow and protects the LED from the full force of the supply.
-3. It continues down through the **LED**, which lights up as current passes through it in its forward direction.
+3. It continues down through the **LED**, which lights up as current passes through it in its forward direction, anode to cathode.
 4. It returns along the bottom wire to the battery's **negative terminal**, completing the loop.
 
 That's the whole skill. Every circuit, no matter how dense, is read the same way: find the source, follow the connections, and name each symbol as you pass through it. A complicated schematic is just many small loops like this one sharing the same source and ground.
@@ -188,8 +188,8 @@ From here on, every new component comes with a symbol. Keep the reference charts
 
 **Schematic literacy:**
 
-- [How to Read a Schematic — SparkFun](https://learn.sparkfun.com/tutorials/how-to-read-a-schematic) — a thorough walkthrough of symbols, name designators, and reading techniques
-- [Electronic Symbol — Wikipedia](https://en.wikipedia.org/wiki/Electronic_symbol) — the standardised symbol set, including the IEC 60617 and IEEE 315 standards behind it
+- [How to Read a Schematic — SparkFun](https://learn.sparkfun.com/tutorials/how-to-read-a-schematic) — a thorough walkthrough of symbols and reading techniques, including the R1, C1 labels (reference designators) printed beside each part
+- [Electronic Symbol — Wikipedia](https://en.wikipedia.org/wiki/Electronic_symbol) — the standardized symbol set, including the IEC 60617 and IEEE 315 standards behind it
 
 **Related articles:**
 

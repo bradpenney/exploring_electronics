@@ -3,8 +3,10 @@
 
 Sources:
 - TI LM340 / LM7805 datasheet (SNOSBT0): 5 V output, up to 1.5 A; dropout
-  2 V at 1 A; TO-220 junction-to-ambient thermal resistance 23.9 C/W (Thermal
-  Information table); TJ max 125 C; thermal shutdown above 150 C; quiescent
+  2 V at 1 A; TO-220 junction-to-ambient thermal resistance 54 C/W for a part
+  with no heat sink (Absolute Maximum Ratings, note 3). The Thermal Information
+  table's 23.9 C/W is the JEDEC metric for a part soldered to a test board, not
+  a TO-220 standing free in a breadboard, so it is not used. TJ max 125 C; thermal shutdown above 150 C; quiescent
   current about 6 mA; ripple rejection 68-80 dB at 120 Hz.
 - TI LM2596 datasheet: 3 A step-down (buck) switching regulator, 150 kHz;
   efficiency 80 % for the 5 V version at VIN = 12 V, ILOAD = 3 A.
@@ -30,7 +32,7 @@ from ac_dc import axes, glow_line  # noqa: E402
 OUT = HERE.parent / "docs" / "images" / "voltage_regulators"
 BLUE = "#4299e1"
 VIN, VOUT = 12.0, 5.0
-THETA_JA = 23.9
+THETA_JA = 54.0
 TJ_MAX, T_SHUT, T_AMB = 125, 150, 25
 SW_EFF = 0.80
 DROP_7805, DROP_1117 = 2.0, 1.2
@@ -97,11 +99,11 @@ def heat_curve():
     parts = [common_defs(), panel(15, 15, w - 30, h - 30)]
     parts.append(text(w / 2, 48, "A 7805 in TO-220 with no heat sink, 12 V in, 5 V out", 17, AMBER_LIGHT, weight="bold"))
     L, R, T, B = 110, 840, 90, 380
-    xi = lambda i: L + i / 1.0 * (R - L)
+    xi = lambda i: L + i / 0.5 * (R - L)
     yt = lambda t: B - t / 200 * (B - T)
     ticks = [(yt(t), f"{t} °C") for t in (25, 50, 100, 125, 150, 200)]
     axes(parts, L, R, T, B, B, "", ticks)
-    for i in (0, 0.25, 0.5, 0.75, 1.0):
+    for i in (0, 0.1, 0.2, 0.3, 0.4, 0.5):
         parts.append(text(xi(i), B + 20, f"{i:g} A", 11, MUTED))
     parts.append(text((L + R) / 2, B + 44, "load current", 12, MUTED))
     for t, col, lab in [(TJ_MAX, AMBER, "125 °C: maximum operating"), (T_SHUT, RED, "above 150 °C: thermal shutdown")]:
@@ -114,14 +116,14 @@ def heat_curve():
     parts.append(glow_line(pts, "#f6ad55"))
     parts.append(f'<line x1="{xi(i_shut):.1f}" y1="{yt(T_SHUT):.1f}" x2="{xi(i_end):.1f}" y2="{yt(200):.1f}" stroke="#f6ad55" stroke-width="2" stroke-dasharray="6 5" stroke-opacity="0.6"/>')
     parts.append(text(xi(i_end) - 6, yt(200) + 34, "would be, if it didn't shut down", 11, MUTED, "end", italic=True))
-    for i in (0.1, 0.3, 0.5):
+    for i in (0.1, 0.2, 0.3):
         x, y = xi(i), yt(tj(i))
         parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{AMBER_LIGHT}"/>')
         parts.append(text(x + 12, y + 18, f"{i:g} A: {(VIN - VOUT) * i:.1f} W, {tj(i):.0f} °C", 13, TEXT, "start", weight="bold"))
     i_max = (TJ_MAX - T_AMB) / ((VIN - VOUT) * THETA_JA)
     parts.append(f'<line x1="{xi(i_max):.1f}" y1="{yt(TJ_MAX):.1f}" x2="{xi(i_max):.1f}" y2="{B}" stroke="{AMBER}" stroke-dasharray="5 4"/>')
-    parts.append(text(xi(i_max) + 8, B - 10, f"limit ≈ {i_max:.1f} A", 12, AMBER, "start", weight="bold"))
-    return svg(w, h, "\n".join(parts), "A line of chip temperature against load current for a 7805 regulator in a TO-220 package with no heat sink, dropping 12 volts to 5. At 0.1 amps it dissipates 0.7 watts and reaches 42 degrees; at 0.3 amps, 2.1 watts and 75 degrees; at 0.5 amps, 3.5 watts and 109 degrees. It reaches its 125 degree maximum at about 0.6 amps, and above 150 degrees it shuts itself down.")
+    parts.append(text(xi(i_max) + 8, B - 10, f"limit ≈ {i_max:.2f} A", 12, AMBER, "start", weight="bold"))
+    return svg(w, h, "\n".join(parts), "A line of chip temperature against load current for a 7805 regulator in a TO-220 package with no heat sink, dropping 12 volts to 5. At 0.1 amps it dissipates 0.7 watts and reaches 63 degrees; at 0.2 amps, 1.4 watts and 101 degrees; at 0.3 amps, 2.1 watts and 138 degrees. It reaches its 125 degree maximum at about 0.26 amps, and above 150 degrees, near 0.33 amps, it shuts itself down.")
 
 
 # 4. A buck converter's waveform ------------------------------------------------------------------

@@ -17,12 +17,14 @@ The topic articles teach electronics; these pages cover the equipment used along
 
 ## On the Shelf
 
+These five tools cover building a circuit, programming a board, measuring, powering, and making a circuit permanent.
+
 - **[Breadboards](tools/breadboards.md)** — how the holes connect inside, how the power rails work, and the wiring mistakes that stop a first circuit before it starts
 - **[arduino-cli](tools/arduino_cli.md)** — compiling and uploading Arduino code from the command line, and reading the board's serial output
 - **[Using a Multimeter](tools/multimeter.md)** — why the jacks matter more than the dial, what the fuse and CAT rating protect, ranges and accuracy, and choosing a meter
 - **[Bench Power Supplies](tools/bench_power_supply.md)** — constant voltage, constant current, the crossover, a safe first power-up, and reading the spec sheet
 - **[Soldering](tools/soldering.md)** — why solder bonds only to clean, hot metal, judging a joint, choosing solder and temperature, desoldering, and fume and lead safety
-- **[Flashcards](tools/flashcards.md)** — the free Anki cards at the end of each article: adding them, re-importing safely, and setting a daily pace
+- **[Flashcards](tools/flashcards.md)** — the free Anki cards that close an article: adding them, re-importing safely, and setting a daily pace
 
 The multimeter page covers the meter itself; each measuring article in [Circuit Foundations](circuit_foundations.md) teaches its own setting: [voltage](voltage.md#measuring-voltage), [current](current.md#measuring-current), [resistance](resistance.md#measuring-resistance), and [continuity](open_short_fuses.md#continuity-testing-for-a-complete-path).
 

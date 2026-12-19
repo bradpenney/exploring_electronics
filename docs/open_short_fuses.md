@@ -70,7 +70,7 @@ Energizer's datasheet gives a fresh AA cell 150 to 300 mΩ of internal resistanc
 
 The answer to a short is to make sure the circuit opens itself before the wiring overheats. A **fuse** is a short strip of metal designed to be the weakest part of the circuit: enough current heats it to melting, the strip breaks, and the circuit becomes an open circuit on purpose.
 
-Fuses go as close to the source as possible, so that everything downstream is protected. In a schematic, a fuse is drawn as a small rectangle (or a wavy line) in series with the circuit.
+Fuses go as close to the source as possible, so that everything downstream is protected, and in the **positive lead**. In a DC circuit whose negative side is grounded, a fuse in the negative lead would leave every wire still connected to the positive terminal when it blew, and a short from the positive wire straight to a grounded chassis would never pass through it at all. In a schematic, a fuse is drawn as a small rectangle (or a wavy line) in series with the circuit.
 
 <figure markdown>
   ![Schematic: a 12 volt battery, a fuse drawn as a small rectangle, a switch, and a lamp drawn as a circle with a loop inside, all in one loop. The fuse comes first, right after the battery's positive terminal.](images/schematics/fused_circuit.svg){ width="420" }
@@ -117,7 +117,7 @@ A blown fuse is the circuit telling you something went wrong. Treat it as a symp
 Fuses inside mains-powered equipment add a second hazard: the equipment can still hold dangerous voltages, and capacitors inside can stay charged after it's unplugged.
 
 !!! danger "Unplug Before Replacing a Mains Fuse"
-    Disconnect mains-powered equipment from the outlet before opening it to replace a fuse, and leave the inside of anything that runs on mains to someone trained for it. Every project on this site runs from batteries or USB.
+    Disconnect mains-powered equipment from the outlet before opening it to replace a fuse, and leave the inside of anything that runs on mains to someone trained for it. Every project on this site runs at low voltage, from batteries, USB, or a bench power supply.
 
 ---
 
@@ -129,6 +129,8 @@ Fuses inside mains-powered equipment add a second hazard: the equipment can stil
 
     ??? tip "Solution"
         A **short circuit**. A fuse that blows immediately is seeing a very large current, which means a very low-resistance path somewhere across the supply: a pinched lead, reversed or crossed wires, or a failed part inside the radio. Find it before fitting another fuse.
+
+        One exception to rule out first: **inrush**. Equipment with large filter capacitors draws a brief surge as they charge, and a fast-acting fuse can blow on that surge with nothing wrong. If the radio measures no short and its manual specifies a slow-blow fuse, the wrong fuse type is the fault.
 
 ??? question "2. Why Not a Bigger Fuse?"
 
@@ -222,7 +224,7 @@ Every circuit so far has run on steady current from a battery. **[AC vs DC](ac_d
 **Manufacturer Guides and Datasheets**
 
 - [Fuseology Design Guide — Littelfuse](https://info.littelfuse.com/hubfs/Fuseology%20Design%20Guide.pdf) — current and voltage ratings, derating, speed classes, and how fuses open
-- [Energizer E91 AA Datasheet](https://data.energizer.com/pdfs/e91.pdf) — the 150 to 300 mΩ internal resistance used in this article
+- [Energizer E91 AA Datasheet](https://web.archive.org/web/20261012085008/https://data.energizer.com/pdfs/e91.pdf) — the 150 to 300 mΩ internal resistance used in this article
 
 **Deep Dives**
 

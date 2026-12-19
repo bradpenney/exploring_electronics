@@ -1,7 +1,7 @@
 ---
 date: "2026-10-01 14:00"
 title: "Circuits from First Principles"
-description: "Electronics from first principles — voltage, current, resistance, and circuit design explained clearly. Real components, real numbers, no prior knowledge assumed."
+description: "Electronics from first principles: voltage, current, resistance, and circuit design explained clearly, with real parts, real numbers, and no prior knowledge."
 ---
 
 <img src="images/exploring_electronics.png" alt="Exploring Electronics" class="img-responsive-right" width="300">
@@ -10,7 +10,7 @@ description: "Electronics from first principles — voltage, current, resistance
 
 **Every circuit is a push, a flow, and something in the way.**
 
-Learn those three properly and the rest of electronics stops being magic: why a bird can sit on a power line, why a cold light bulb reads 10 Ω on a meter, why every LED needs a resistor.
+Learn those three properly and the rest of electronics stops being a mystery: why a bird can sit on a power line, why a cold light bulb reads 10 Ω on a meter, why every LED needs a resistor.
 
 This site teaches electronics from the atom up, with numbers from real datasheets and measurements, circuits drawn as real schematics, and nothing that assumes you've done this before.
 
@@ -50,7 +50,7 @@ This site teaches electronics from the atom up, with numbers from real datasheet
 
     The exam's electronics sections, taught for understanding, not memorization. [Exploring Radio](https://radio.bradpenney.io/start_here/) maps the Canadian Basic exam's electricity questions to these articles.
 
-    [:octicons-arrow-right-24: Start with Voltage](voltage.md)
+    [:octicons-arrow-right-24: Start with Conductors, Insulators, and Semiconductors](conductors_and_insulators.md)
 
 </div>
 

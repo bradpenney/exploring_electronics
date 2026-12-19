@@ -1,7 +1,7 @@
 ---
 date: "2026-10-01 16:00"
 title: "Metric Prefixes: Milli, Micro, Kilo, Mega, and the Rest"
-description: "How metric prefixes work in electronics: what milli, micro, nano, pico, kilo, mega, and giga mean, how to convert between them, and how they're printed on real parts."
+description: "How metric prefixes work in electronics: milli, micro, nano, pico, kilo, mega, and giga, converting between them, and how they're printed on real parts."
 ---
 
 # Metric Prefixes and Units
@@ -133,7 +133,7 @@ Prefix mistakes aren't just wrong answers on paper. A misread prefix puts the wr
 
 ??? question "4. Kilohertz to Megahertz"
 
-    A radio log lists a contact on 7,040 kHz. What is that in megahertz?
+    An amateur radio operator's logbook records each two-way conversation on the air (a **contact**) with its frequency. One entry reads 7,040 kHz. What is that in megahertz?
 
     ??? tip "Solution"
         Megahertz are 1,000 times bigger, so divide by 1,000: **7.040 MHz**.

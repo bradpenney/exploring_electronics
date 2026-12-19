@@ -54,7 +54,7 @@ Temperature then adjusts ρ itself. One metre of 1 mm² copper at 20 °C works o
 
 ### Wire Gauge: Thickness in Practice
 
-Thickness is the lever people actually choose when they buy wire. In North America, wire thickness is given as an **American Wire Gauge** (AWG) number. The scale runs backwards (a *smaller* number means a *thicker* wire) because it began as the number of times the wire had been drawn through a die: more draws, thinner wire.
+Thickness is the lever people actually choose when they buy wire. In North America, wire thickness is given as an **American Wire Gauge** (AWG) number. The scale runs backwards (a *smaller* number means a *thicker* wire) because it began as the number of times the wire had been drawn through a die, a hardened plate with a tapering hole: more draws, thinner wire.
 
 <figure markdown>
   ![Four copper wires seen end-on inside blue insulation, drawn to scale with each other. 22 AWG hookup wire: 0.33 square millimetres, 5.16 ohms per 100 metres. 18 AWG lamp cord: 0.82, 2.04 ohms. 14 AWG house wiring for a 15 amp circuit: 2.08, 0.81 ohms. 10 AWG for a 30 amp dryer circuit: 5.26, 0.32 ohms.](images/resistance/wire_gauges.svg){ width="720" }
@@ -116,7 +116,7 @@ A 220 Ω resistor at ±5% can be anywhere from 209 Ω to 231 Ω and still be per
 
 ### Why Only Certain Values Exist
 
-Tolerance also explains the odd-looking list of values resistors come in. The International Electrotechnical Commission (IEC) standard IEC 60063 defines **preferred number series**, called E-series, spaced so that each value's tolerance band reaches roughly to the next one. The E12 series, for ±10% parts, has twelve values per decade: 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, then 100, 120, and so on.
+Tolerance also explains the odd-looking list of values resistors come in. The International Electrotechnical Commission (IEC) standard IEC 60063 defines **preferred number series**, called E-series, spaced so that each value's tolerance band reaches roughly to the next one. The E12 series, for ±10% parts, has twelve values per decade (each factor of ten): 10, 12, 15, 18, 22, 27, 33, 39, 47, 56, 68, 82, then 100, 120, and so on.
 
 <figure markdown>
   ![One decade of the E12 series on a log scale, each value from 10 to 82 drawn with its plus or minus 10 percent band. The bands almost tile the whole decade, leaving two tiny gaps highlighted in red: 13.2 to 13.5 and 24.2 to 24.3.](images/resistance/tolerance_ladder.svg){ width="740" }
@@ -133,7 +133,7 @@ From fractions of an ohm in a wire to millions of ohms inside a meter, real resi
 
 <figure markdown>
   ![A log scale of resistance from 1 milliohm to 100 megohms: 1 metre of 14-gauge copper at about 8 milliohms, a 30 metre extension cord at 0.77 ohms, a 330 ohm LED resistor, wet skin at about 1 kilohm, dry skin at about 100 kilohms, and a multimeter's 10 megohm input.](images/resistance/resistance_scale.svg){ width="740" }
-  <figcaption>Ten orders of magnitude, from house wiring to a meter's input.</figcaption>
+  <figcaption>Eleven orders of magnitude, from a milliohm to 100 megohms: house wiring at one end, a meter's input near the other.</figcaption>
 </figure>
 
 The body's resistance sits in the middle of that range, and it changes a hundredfold between wet and dry skin. [What Is Electricity?](what_is_electricity.md#safety-where-the-numbers-matter) works through what that does to the current a given voltage can push through someone.

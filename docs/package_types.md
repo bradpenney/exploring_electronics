@@ -33,9 +33,9 @@ Every package falls into one of two families, and the difference is entirely abo
 
 **Through-hole** parts have long metal legs meant to pass all the way through holes in a circuit board (or a breadboard's holes) and get soldered on the other side, or, on a breadboard, held by the board's internal spring clips. Every part used hands-on anywhere on this site so far has been through-hole, for exactly one reason: it's the only family a breadboard can hold.
 
-**Surface-mount device (SMD)** parts have short metal legs, or no legs at all, just flat metal pads, and sit *on top of* a board, soldered to pads on its surface. They're smaller, cheaper to produce in volume, and what almost all modern commercial electronics actually use. They are also, deliberately, absent from every project on this site: a breadboard has nothing for a flat pad to grip.
+**Surface-mount device (SMD)** parts have short metal legs, or no legs at all, just flat metal pads, and sit *on top of* a board, soldered to pads on its surface. They're smaller, cheaper to produce in volume, and what almost all modern commercial electronics actually use. No project on this site uses one, deliberately: a breadboard has nothing for a flat pad to grip. (The SOIC, or small-outline integrated circuit, shown below appears in a photo for comparison, not in a build.)
 
-The `ATmega328P` at the top of this article happens to be DIP, but the same chip, running the same code, also ships in a surface-mount TQFP package: it's what's inside an Arduino Nano. Package and function are independent choices, and nothing proves it faster than one chip sold in both families:
+The `ATmega328P` at the top of this article happens to be DIP, but the same chip, running the same code, also ships in a surface-mount TQFP package (thin quad flat pack, with legs on all four sides): it's what's inside an Arduino Nano. Package and function are independent choices, and nothing proves it faster than one chip sold in both families:
 
 <figure markdown>
   ![An NE555 timer IC in two packages side by side: a larger 8-pin DIP body with through-hole legs, and a much smaller 8-pin SOIC body with flat surface-mount legs.](images/pkg_soic_dip.jpg){ width="600" }
@@ -45,6 +45,8 @@ The `ATmega328P` at the top of this article happens to be DIP, but the same chip
 ---
 
 ## Through-Hole: What You Start Exploring With
+
+Through-hole parts are the ones that fit a breadboard, and the ones every project on this site uses.
 
 <figure markdown>
   ![Three through-hole packages drawn to scale on a slice of circuit board, their legs passing through it and out the bottom: a small TO-92, a larger TO-220 with its metal mounting tab, and an 8-pin DIP.](images/package_types/through_hole.svg){ width="720" }
@@ -94,6 +96,8 @@ The `ATmega328P` at the top of this article happens to be DIP, but the same chip
 
 ## Surface-Mount: What's Inside Nearly Everything Else
 
+Surface-mount parts are the other family: smaller, flatter, and soldered onto a board's surface.
+
 <figure markdown>
   ![Four surface-mount packages drawn at the same scale on a circuit board, each a tiny part on gold pads with a magnifying lens above it: a SOT-23, an 8-lead SOIC, a leadless QFN, and an 0805 chip resistor.](images/package_types/surface_mount.svg){ width="720" }
   <figcaption>Surface-mount parts at the same scale as the through-hole figure: the lenses are the only way to see them properly.</figcaption>
@@ -113,7 +117,7 @@ The `ATmega328P` at the top of this article happens to be DIP, but the same chip
 
     ---
 
-    A family of IC packages ranging from a small rectangle with legs down both long sides (SOIC) to a flat square with legs on all four edges (TQFP) or no visible legs at all (QFN).
+    A family of IC packages ranging from a small rectangle with legs down both long sides (SOIC, small-outline integrated circuit) to a flat square with legs on all four edges (TQFP) or no visible legs at all (QFN, quad flat no-lead).
 
     **Common uses:** almost every IC in a modern phone, laptop, or commercial product.
 
@@ -136,7 +140,7 @@ The `ATmega328P` at the top of this article happens to be DIP, but the same chip
 
 <figure markdown>
   ![A tiny black rectangular 0805 SMD resistor with metal end-caps, marked 822, next to nothing for scale.](images/pkg_0805.jpg){ width="380" }
-  <figcaption>An 0805 SMD resistor: no leads, just two solder end-caps. The printed <code>822</code> is the colour code in digits (8, 2, then two zeros), so 8,200 Ω or 8.2 kΩ; see [Resistor Color Codes](resistor_color_codes.md). Photo: <a href="https://commons.wikimedia.org/wiki/File:8.2_kiloohm_SMD_0805_resistor.jpg">oomlout</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</figcaption>
+  <figcaption>An 0805 SMD resistor: no leads, just two solder end-caps. The printed <code>822</code> is the colour code in digits (8, 2, then two zeros), so 8,200 Ω or 8.2 kΩ; see <a href="../resistor_color_codes/">Resistor Color Codes</a>. Photo: <a href="https://commons.wikimedia.org/wiki/File:8.2_kiloohm_SMD_0805_resistor.jpg">oomlout</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>.</figcaption>
 </figure>
 
 !!! warning "Electrostatic discharge (ESD) can kill a bare IC"
@@ -148,11 +152,11 @@ The `ATmega328P` at the top of this article happens to be DIP, but the same chip
 
 A manufacturer's choice of package is a trade-off between size, heat handling, and how the part gets assembled:
 
-- **Smaller usually wins for SMD:** less board space, lower cost at volume, and it's what automated pick-and-place assembly machines are built around.
+- **Smaller usually wins for SMD:** less board space, lower cost at volume, and it's what automated pick-and-place assembly machines (robots that set parts onto boards) are built around.
 - **Through-hole survives more mechanical stress:** a leg soldered through a board is harder to rip off than a pad on its surface, which is why connectors and large components often stay through-hole even in otherwise all-SMD designs.
 - **Heat dictates the biggest packages:** TO-220's metal tab and QFN's exposed thermal pad both exist to move heat out of the part faster than tiny legs could.
 
-The one trade-off that matters most for where you are right now: **through-hole is what a breadboard can hold, full stop.** That's why every part on this site so far (the resistors, the LEDs, the `MCP9700A`, the Uno's `ATmega328P`) is through-hole. SMD parts aren't more advanced; they simply don't fit the one piece of prototyping equipment this site relies on. Working with SMD means either soldering directly (a finer-tipped iron and steadier hands than through-hole demands) or using a breakout board that adapts its pads back out to breadboard-friendly pins.
+The one trade-off that matters most for where you are right now: **through-hole is what a breadboard can hold, full stop.** That's why every part on this site so far (the resistors, the LEDs, the `MCP9700A`, the Uno's `ATmega328P`) is through-hole. SMD parts aren't more advanced; they simply don't fit the one piece of prototyping equipment this site relies on. Working with SMD means either soldering directly (a finer-tipped iron and steadier hands than through-hole demands) or using a breakout board (a small adapter circuit board, covered below) that adapts its pads back out to breadboard-friendly pins.
 
 ---
 

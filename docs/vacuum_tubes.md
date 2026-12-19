@@ -1,7 +1,7 @@
 ---
 date: "2026-10-04 15:00"
 title: "Vacuum Tubes: Electrons Across Empty Space"
-description: "How a vacuum tube works: a heated cathode, a positive plate, and a grid that controls the stream. Diodes and triodes, why tubes resemble FETs, and why they're still made."
+description: "How a vacuum tube works: a heated cathode, a positive plate, and a grid that controls the stream. Diodes, triodes, the likeness to FETs, and why they're made."
 ---
 
 # Vacuum Tubes
@@ -22,7 +22,7 @@ The second half explains why anyone still chooses one.
 
 ## Inside a Tube
 
-A vacuum tube is a set of metal electrodes sealed inside a glass (or metal) envelope with the air pumped out. The triode below is the classic arrangement, nested like the layers of an onion.
+A vacuum tube is a set of metal electrodes sealed inside a glass (or metal) shell, the **envelope**, with the air pumped out. The **triode** below, named for its three electrodes, is the classic arrangement, nested like the layers of an onion.
 
 <figure markdown>
   ![A 3D triode inside a glass envelope with the air pumped out. In the centre, a glowing orange cathode sleeve with a heater inside it boils off electrons. Around it, a fine wire helix forms the grid. Outside that, two metal plate walls collect the electrons crossing the vacuum. Pins at the base connect the heater, cathode, grid and plate.](images/vacuum_tubes/anatomy.svg){ width="760" }
@@ -54,7 +54,7 @@ Once electrons have left the cathode, what happens next depends on the plate's v
 The cold plate can't emit electrons of its own, so nothing can ever flow the other way. A two-electrode tube is a **diode**, exactly the one-way valve in [Diodes and LEDs](diodes_and_leds.md#idea-one-a-one-way-valve), with the same names for its ends: current enters at the anode (plate) and the cathode is where electrons come from. John Ambrose Fleming built the first practical one in 1904 to detect radio signals, and called it a valve, which is still the British name for a tube.
 
 ???+ info "Definition: Thermionic Emission"
-    The release of electrons from a surface heated enough that some of its electrons have the energy to escape. It's why a tube needs a heater, and why it takes a few seconds to warm up before it works.
+    The release of electrons from a surface heated enough that some of its electrons have the energy to escape. It's why a tube needs a heater, and why nothing happens until the cathode has warmed up.
 
 ### Why the Vacuum
 
@@ -126,7 +126,7 @@ So why is the 12AX7 still in production? Because there are jobs a tube still doe
 
     ---
 
-    **Why it matters:** the magnetron that generates a microwave oven's power is a vacuum tube ([Vacuum tube](https://en.wikipedia.org/wiki/Vacuum_tube)), in nearly every kitchen.
+    **Why it matters:** the magnetron, a tube that turns a strong magnetic field and a high voltage into microwaves, generates a microwave oven's power is a vacuum tube ([Vacuum tube](https://en.wikipedia.org/wiki/Vacuum_tube)), in nearly every kitchen.
 
 -   **History, and old equipment**
 

@@ -1,7 +1,7 @@
 ---
 date: "2026-10-05 01:00"
 title: "SPI: Fast Serial With a Wire for Every Device"
-description: "How SPI works: two shift registers swapping bits on every clock, a chip-select wire instead of an address, clock modes, and reading an MCP3008 ADC from an Arduino."
+description: "How SPI works: two shift registers swapping bits on every clock, a chip-select wire instead of an address, clock modes, and reading an MCP3008 from an Arduino."
 ---
 
 # SPI
@@ -9,7 +9,7 @@ description: "How SPI works: two shift registers swapping bits on every clock, a
 !!! abstract "Beginner"
     This article is in the **Communication** topic, after [Serial Communication](serial_communication.md) and [I²C](i2c.md). It reads a [voltage divider](voltage_divider.md) through an external analog-to-digital converter, so [Reading an Analog Sensor](analog_input.md) is useful background. No other prior knowledge required.
 
-An SD card, a colour display, and an analog-to-digital converter can all share three of an Arduino's pins, and the board can talk to them about twenty times faster than I²C allows. Yet the bus they share has no addresses, so no device is ever called by name, and no acknowledgements, so the Arduino never learns whether anyone heard it. Stranger still, to read a single byte from one of them, the Arduino has to send one.
+An SD card, a colour display, and an analog-to-digital converter can all share the same three of an Arduino's pins (plus one more each, to say which device is meant), and the board can talk to them about twenty times faster than I²C allows. Yet the bus they share has no addresses, so no device is ever called by name, and no acknowledgements, so the Arduino never learns whether anyone heard it. Stranger still, to read a single byte from one of them, the Arduino has to send one.
 
 That bus is **SPI** (serial peripheral interface), which Motorola built into its microcontrollers in the early 1980s ([Serial Peripheral Interface](https://en.wikipedia.org/wiki/Serial_Peripheral_Interface) on Wikipedia). Two ideas explain it:
 

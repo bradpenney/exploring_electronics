@@ -32,7 +32,7 @@ The usual advice is to start in the IDE and graduate to the command line later. 
 
 ## Installing arduino-cli
 
-On macOS or Linux with the Homebrew package manager, the cleanest path is Homebrew itself, which handles updates and your `PATH`:
+On macOS or Linux with the Homebrew package manager, the cleanest path is Homebrew itself, which handles updates and your `PATH` (the list of folders your shell searches for commands):
 
 ``` bash title="Install with Homebrew" linenums="1"
 brew install arduino-cli
@@ -174,6 +174,8 @@ Behind the scenes, `arduino-cli` takes your `.ino` file, adds `#include <Arduino
 
 ## Common Mistakes
 
+These are the errors a first upload most often hits, with the fix for each.
+
 ??? warning "`Permission denied` on the serial port"
 
     On Linux, the serial device (`/dev/ttyACM0`, `/dev/ttyUSB0`) is owned by a system group, usually `dialout`. If your user isn't [a member of that group](https://linux.bradpenney.io/essentials/users_and_groups/), the upload fails with a permission error. Add yourself once:
@@ -214,7 +216,13 @@ Behind the scenes, `arduino-cli` takes your `.ino` file, adds `#include <Arduino
 
     ??? tip "Solution"
 
-        `esp32:esp32:esp32` is `vendor:architecture:board`. The vendor is `esp32` (Espressif), the architecture is `esp32`, and the board is a generic `esp32`. Before it works you'd need that core installed. Espressif's core isn't in the default index, so first add its board-manager URL to `arduino-cli`'s config (the address is in Espressif's installation guide), then run `arduino-cli core install esp32:esp32`.
+        `esp32:esp32:esp32` is `vendor:architecture:board`. The vendor is `esp32` (Espressif), the architecture is `esp32`, and the board is a generic `esp32`. Before it works you'd need that core installed. Espressif's core isn't in the default index, so first add its board-manager URL from [Espressif's installation guide](https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html), then refresh the index and install:
+
+        ``` bash title="Add Espressif's index and install the ESP32 core" linenums="1"
+        arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+        arduino-cli core update-index
+        arduino-cli core install esp32:esp32
+        ```
 
 ??? question "Compile without uploading"
 
@@ -284,7 +292,7 @@ You have a board, a toolchain, and a one-line way to push code to it. The next s
 
 - [arduino-cli Documentation](https://arduino.github.io/arduino-cli/latest/) — the full command reference, including `board`, `core`, `sketch`, and `monitor`
 - [arduino-cli Installation](https://arduino.github.io/arduino-cli/latest/installation/) — every install method for macOS, Linux, and Windows
-- [Arduino Language Reference](https://docs.arduino.cc/language-reference/) — every core function, organised by category, including Digital I/O
+- [Arduino Language Reference](https://docs.arduino.cc/language-reference/) — every core function, organized by category, including Digital I/O
 
 **Related Articles**
 

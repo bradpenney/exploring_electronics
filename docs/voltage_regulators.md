@@ -52,14 +52,14 @@ The pass transistor carries the full load current and has the difference between
 
 The input current is the same as the output current (plus a few milliamps the regulator uses itself: about 6 mA for the 7805), so the efficiency is simply the output voltage over the input voltage. From 12 V to 5 V, that's 5 ÷ 12, about **42%**. Whatever the load, more than half the energy becomes heat.
 
-That heat has to go somewhere, and the datasheet says how fast it can. A `7805` in the common TO-220 package ([Package Types](package_types.md) shows one) has a junction-to-ambient thermal resistance of 23.9 °C per watt with no heat sink: every watt raises the chip 23.9 °C above the room. Its maximum operating temperature is 125 °C, and above 150 °C it shuts itself down to survive.
+That heat has to go somewhere, and the datasheet says how fast it can. A `7805` in the common TO-220 package ([Package Types](package_types.md) shows one) standing free with no heat sink has a junction-to-ambient thermal resistance of 54 °C per watt (the datasheet's note on power dissipation): every watt raises the chip 54 °C above the room. The datasheet's thermal table also lists 23.9 °C/W for TO-220, but that figure assumes the part is soldered to a standardized test circuit board that carries heat away; a regulator in a breadboard gets no such help, so 54 is the number to plan with. Its maximum operating temperature is 125 °C, and above 150 °C it shuts itself down to survive.
 
 <figure markdown>
-  ![A line of chip temperature against load current for a 7805 regulator in a TO-220 package with no heat sink, dropping 12 volts to 5. At 0.1 amps it dissipates 0.7 watts and reaches 42 degrees; at 0.3 amps, 2.1 watts and 75 degrees; at 0.5 amps, 3.5 watts and 109 degrees. It reaches its 125 degree maximum at about 0.6 amps, and above 150 degrees it shuts itself down.](images/voltage_regulators/heat_curve.svg){ width="760" }
-  <figcaption>Rated for 1.5 A, but on its own, from 12 V, it reaches its limit at about 0.6 A.</figcaption>
+  ![A line of chip temperature against load current for a 7805 regulator in a TO-220 package with no heat sink, dropping 12 volts to 5. At 0.1 amps it dissipates 0.7 watts and reaches 63 degrees; at 0.2 amps, 1.4 watts and 101 degrees; at 0.3 amps, 2.1 watts and 138 degrees. It reaches its 125 degree maximum at about 0.26 amps, and above 150 degrees, near 0.33 amps, it shuts itself down.](images/voltage_regulators/heat_curve.svg){ width="760" }
+  <figcaption>Rated for 1.5 A, but on its own, from 12 V, it reaches its limit at about a quarter of an amp.</figcaption>
 </figure>
 
-The datasheet gives the limit as P<sub>max</sub> = (T<sub>J max</sub> − T<sub>ambient</sub>) ÷ θ<sub>JA</sub>. In a 25 °C room that's (125 − 25) ÷ 23.9 ≈ 4.2 W, or about 0.6 A at a 7 V drop. Beyond that the regulator needs a **heat sink**: a finned metal block bolted to the TO-220's tab that gives the heat a larger surface to leave through. For 1 A (7 W) the whole path from chip to air would need to be under (125 − 25) ÷ 7 ≈ 14 °C/W.
+The datasheet gives the limit as P<sub>max</sub> = (T<sub>J max</sub> − T<sub>ambient</sub>) ÷ θ<sub>JA</sub>. In a 25 °C room that's (125 − 25) ÷ 54 ≈ 1.9 W, or about 0.26 A at a 7 V drop. Beyond that the regulator needs a **heat sink**: a finned metal block bolted to the TO-220's tab that gives the heat a larger surface to leave through. For 1 A (7 W) the whole path from chip to air would need to be under (125 − 25) ÷ 7 ≈ 14 °C/W.
 
 That's why, in a mains power supply, the regulator is the stage that usually wears a heat sink.
 
@@ -159,7 +159,7 @@ A power supply that runs from the wall chains together parts from all over this 
 1. **The transformer** steps the 120 V mains down to a lower AC voltage and, because its two windings aren't connected, isolates everything after it from the mains ([Magnetism and Electromagnetism](magnetism.md#transformers) explains how).
 2. **The rectifier** turns that AC into one-way pulses. A bridge of four diodes gives about 15.5 V peaks from 12 V AC ([Diodes and LEDs](diodes_and_leds.md#rectification-ac-to-dc)).
 3. **The filter**, a large capacitor, fills at each peak and feeds the load between them. [Capacitors](capacitors.md#where-youll-find-them) works the numbers: 2,200 µF sags only about 0.6 V between peaks.
-4. **The regulator** removes what's left of the ripple and holds the output constant as the load changes. A `7805` here sees about 15.5 V in, well above its 7 V minimum even at the bottom of the ripple, and at 150 mA dissipates (15.5 − 5) × 0.15 ≈ 1.6 W: within its limit, but warm enough that many designs add a small heat sink anyway.
+4. **The regulator** removes what's left of the ripple and holds the output constant as the load changes. A `7805` here sees about 15.5 V in, well above its 7 V minimum even at the bottom of the ripple, and at 150 mA dissipates (15.5 − 5) × 0.15 ≈ 1.6 W. With no heat sink that puts the chip at about 25 + 1.6 × 54 ≈ 110 °C: inside the 125 °C limit in a cool room, with too little margin for a warm enclosure, which is why this stage usually gets a small heat sink.
 
 Bench and station supplies add protection after the regulator. An **overvoltage** circuit watches the regulator's output, where a failure would reach the equipment, and if the voltage climbs too high a **crowbar** circuit shorts the output deliberately, blowing the fuse or tripping the supply's current limit before the overvoltage can do damage ([Crowbar](https://en.wikipedia.org/wiki/Crowbar_(circuit)) on Wikipedia).
 
@@ -190,10 +190,10 @@ The low-voltage side of a supply is safe to experiment with; the parts that make
 
 ??? question "2. Does It Need a Heat Sink?"
 
-    A `7805` in TO-220 (23.9 °C/W, 125 °C maximum) drops 12 V to 5 V for a 400 mA load in a 30 °C room. Is it within its limit without a heat sink?
+    A `7805` in TO-220 (54 °C/W with no heat sink, 125 °C maximum) drops 12 V to 5 V for a 400 mA load in a 30 °C room. Is it within its limit without a heat sink?
 
     ??? tip "Solution"
-        Power: (12 − 5) × 0.4 = 2.8 W. Temperature rise: 2.8 × 23.9 ≈ 67 °C, so the chip reaches about 30 + 67 = **97 °C**. That's within the 125 °C limit, but hot; a small heat sink would give it margin.
+        Power: (12 − 5) × 0.4 = 2.8 W. Temperature rise: 2.8 × 54 ≈ 151 °C, so the chip would reach about 30 + 151 = **181 °C**. It never gets there: above 150 °C it shuts down, cools, restarts and shuts down again, so the output keeps dropping out. It needs a heat sink. To stay at 125 °C, the whole path from chip to air must be under (125 − 30) ÷ 2.8 ≈ 34 °C/W; the datasheet's 4 °C/W from chip to tab leaves about 30 °C/W for the heat sink and its mounting.
 
 ??? question "3. Will It Regulate?"
 
@@ -245,7 +245,7 @@ The low-voltage side of a supply is safe to experiment with; the parts that make
 
     ---
 
-    °C per watt. A TO-220 `7805` from 12 V to 5 V reaches its limit near 0.6 A without a heat sink.
+    °C per watt. A TO-220 `7805` from 12 V to 5 V reaches its limit near 0.26 A without a heat sink.
 
 -   **Dropout is the minimum headroom**
 

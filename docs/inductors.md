@@ -1,7 +1,7 @@
 ---
 date: "2026-10-02 22:00"
 title: "Inductors: Coils That Resist Change"
-description: "How an inductor stores energy in a magnetic field and resists any change in current: the henry, what sets a coil's inductance, the L/R time constant, and why switching one off bites."
+description: "How an inductor stores energy in a magnetic field and resists change in current: the henry, inductance, the L/R time constant, and why switching off bites."
 ---
 
 # Inductors
@@ -22,7 +22,7 @@ The ignition coil uses the second idea deliberately; most other circuits spend a
 
 ## Inside an Inductor
 
-An inductor is a coil of wire, sometimes wound on a core of iron or ferrite. [Magnetism and Electromagnetism](magnetism.md#a-current-makes-a-field) showed what a coil does with a current: it makes a magnetic field, every turn adding to it. It also showed that a *changing* field through a coil induces a voltage in that coil ([A Changing Field Makes a Voltage](magnetism.md#a-changing-field-makes-a-voltage)).
+An inductor is a coil of wire, sometimes wound on a core of iron or ferrite (a magnetic ceramic). [Magnetism and Electromagnetism](magnetism.md#a-current-makes-a-field) showed what a coil does with a current: it makes a magnetic field, every turn adding to it. It also showed that a *changing* field through a coil induces a voltage in that coil ([A Changing Field Makes a Voltage](magnetism.md#a-changing-field-makes-a-voltage)).
 
 Put those two facts in the same coil and something new appears. Change the current, and the field changes; the changing field induces a voltage in the very coil that made it; and that voltage always pushes against the change. Speed the current up and the coil pushes back; slow it down and the coil pushes forward to keep it going. This is **self-induction**, and the voltage it produces is often called **back-EMF** ([Voltage](voltage.md#other-names-for-voltage) explains the EMF).
 
@@ -219,7 +219,7 @@ Every use comes back to one of the two ideas: resisting change, or storing energ
 - **Chokes and filters.** Because a coil resists changing current, it smooths current in a power supply and blocks radio-frequency noise from travelling along a cable, while passing DC.
 - **Switching power supplies.** Modern chargers and regulators switch a coil on and off tens of thousands of times a second, storing a little energy in its field each cycle and releasing it at a different voltage. The camera flash's charger in [Capacitors](capacitors.md#the-flash-solved) works this way.
 - **Tuned circuits.** A coil and a capacitor together pick one frequency out of many, from a radio's dial to its transmitter.
-- **Relays, solenoids, and motors.** These are inductors that do mechanical work, and every one needs a flyback diode.
+- **Relays, solenoids, and motors.** These are inductors that do mechanical work, and every DC coil switched by a transistor needs a flyback diode.
 - **Transformers and ignition coils.** Two coupled coils, sharing a changing field.
 
 ---
@@ -276,7 +276,7 @@ Most inductors on a hobby bench are harmless, but the voltage a coil produces wh
     A transistor switches a 12 V relay coil, and works for a few minutes before failing. The circuit has no diode across the coil. What happened?
 
     ??? tip "Solution"
-        Each time the transistor switched off, the coil's collapsing field produced a voltage spike far above 12 V across the transistor, which exceeded its rating until it failed. A flyback diode across the coil, cathode to the positive supply, gives the current a safe path and keeps the spike to about a volt.
+        Each time the transistor switched off, the coil's collapsing field produced a voltage spike far above 12 V across the transistor, which exceeded its rating until it failed. A flyback diode across the coil, cathode to the positive supply, gives the current a safe path. The coil's reverse voltage is then held to one diode drop, under a volt, so the transistor sees only the supply plus that drop, about 12.7 V, instead of a spike of hundreds.
 
 ??? question "6. Choke or Capacitor?"
 

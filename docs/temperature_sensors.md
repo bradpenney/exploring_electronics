@@ -29,7 +29,7 @@ Drawn as a schematic, the three legs become three labelled pins:
 
 ## Three Ways to Sense Heat
 
-Every temperature sensor is built around a material property that shifts predictably with heat. Which property, and how much translation work the sensor does for you, is what separates the three common types.
+Every temperature sensor here is built around a material property that shifts predictably with heat. (Industrial thermocouples and RTDs, resistance temperature detectors, apply the same idea with other materials; this article sticks to the three common hobby types.) Which property, and how much translation work the sensor does for you, is what separates the three common types.
 
 <figure markdown>
   ![Three temperature sensors side by side: a bead thermistor whose resistance changes non-linearly, an MCP9700A analog IC whose output voltage rises 10 millivolts per degree, and a DS18B20 digital IC that sends the temperature as a number over one data wire.](images/temperature_sensors/sensor_types.svg){ width="720" }
@@ -42,7 +42,7 @@ Every temperature sensor is built around a material property that shifts predict
 
     ---
 
-    **What changes:** its resistance, sharply and nonlinearly, as temperature rises. Every material's resistance moves with temperature ([Resistance and Conductance](resistance.md) explains why); a thermistor is made to move a lot.
+    **What changes:** its resistance, sharply and nonlinearly (not by the same amount for every degree), as temperature rises. Every material's resistance moves with temperature ([Resistance and Conductance](resistance.md) explains why); a thermistor is made to move a lot.
 
     **What you get:** nothing directly readable. You pair it with a known resistor as a [voltage divider](voltage_divider.md), measure the divider's output voltage, convert that back to a resistance, and finally to a temperature with a formula specific to that thermistor.
 
@@ -52,9 +52,9 @@ Every temperature sensor is built around a material property that shifts predict
 
     ---
 
-    **What changes:** the voltage across transistor junctions inside the chip, which shifts steadily with temperature. The chip's own circuitry turns that into a clean, **linear** output voltage.
+    **What changes:** the voltage across transistor junctions (the boundaries between P- and N-type silicon) inside the chip, which shifts steadily with temperature. The chip's own circuitry turns that into a clean, **linear** output voltage.
 
-    **What you get:** a voltage that rises by a fixed, predictable amount per degree. One `analogRead()`, one small formula, done.
+    **What you get:** a voltage that rises by a fixed, predictable amount per degree. One `analogRead()` (the Arduino function that measures a pin's voltage), one small formula, done.
 
     **Trade-off:** less flexible than a bare thermistor, but far less math, and the part this article (and the next one) focuses on.
 
@@ -62,7 +62,7 @@ Every temperature sensor is built around a material property that shifts predict
 
     ---
 
-    **What changes:** internally, much the same as the analog IC, but the chip also does the voltage-to-temperature conversion itself and reports a ready-made number over a digital protocol (often 1-Wire or [I²C](i2c.md), which reads an `MCP9808` sensor step by step).
+    **What changes:** internally, much the same as the analog IC, but the chip also does the voltage-to-temperature conversion itself and reports a ready-made number over a digital protocol: often 1-Wire, a bus that needs only one data wire (the `DS18B20`), or I²C (the `MCP9808`, which the [I²C](i2c.md) article reads step by step).
 
     **Trade-off:** the most convenient and often the most accurate (the `DS18B20` is rated ±0.5°C), at the cost of a slightly more involved wiring and code setup than a single analog pin.
 

@@ -1,7 +1,7 @@
 ---
 date: "2026-10-04 21:00"
 title: "Serial Communication: How an Arduino Talks, Bit by Bit"
-description: "How serial (UART) works: one bit at a time on one wire, no clock, just an agreed baud rate. Framing, wiring TX to RX, voltage levels, and two-way Arduino serial."
+description: "How serial (UART) works: one bit at a time, one wire per direction, no clock, just an agreed baud rate. Framing, TX-to-RX wiring and logic levels."
 ---
 
 # Serial Communication
@@ -13,7 +13,7 @@ Every sketch on this site that prints a reading starts with `Serial.begin(9600)`
 
 Two ideas explain why:
 
-1. **Serial sends one bit at a time down one wire.** Each character is a number, each number is eight bits, and the wire is held HIGH or LOW for a fixed time per bit, with a marker bit on each end of every character.
+1. **Serial sends one bit at a time, down one wire in each direction.** Each character is a number, each number is eight bits, and the wire is held HIGH or LOW for a fixed time per bit, with a marker bit on each end of every character.
 2. **There's no clock wire, only an agreement.** Nothing on the wire says how long a bit lasts. Both ends are set to the same speed, the **baud rate**, in advance, and the receiver times everything from the start of each character.
 
 Set the two ends to different speeds and the receiver reads the right wire at the wrong moments. The second half shows exactly what that does to the letter A.

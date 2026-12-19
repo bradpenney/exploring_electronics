@@ -1,7 +1,7 @@
 ---
 date: "2026-07-03 09:00"
 title: "Resistor Color Codes: Reading a Resistor's Value"
-description: "A resistor has no printed numbers — just colored stripes. Learn what each band means and how to decode any resistor's value and tolerance on sight."
+description: "A resistor has no printed numbers — just coloured stripes. Learn what each band means and how to decode any resistor's value and tolerance on sight."
 ---
 
 # Resistor Color Codes
@@ -14,7 +14,7 @@ Every circuit on this site names its resistors' values (220 Ω, 10 kΩ), but pic
 Those stripes are the value, written in a code that has been standard since the 1920s. This article teaches you to pick up any resistor, read its bands, and know its value and tolerance without looking anything up.
 
 <figure markdown>
-  ![A large pile of through-hole resistors of many values scattered across a green cutting mat, each showing its own sequence of colored bands.](images/resistors_pile.jpg){ width="600" }
+  ![A large pile of through-hole resistors of many values scattered across a green cutting mat, each showing its own sequence of coloured bands.](images/resistors_pile.jpg){ width="600" }
   <figcaption>A typical parts bin: hundreds of resistors, every value marked only in bands.</figcaption>
 </figure>
 
@@ -33,7 +33,7 @@ So resistors carry their value as a sequence of coloured bands, wrapped around t
 The common resistor has four bands, and each one answers a specific question, always in the same order: two digits, then a multiplier, then a tolerance.
 
 <figure markdown>
-  ![A resistor with four color bands — red, red, brown, gold — each labelled with the value it represents: 2, 2, times 10, plus or minus 5 percent. An arrow above shows the reading direction, left to right. Below the resistor: 22 times 10 equals 220 ohms, plus or minus 5 percent.](images/resistor_color_codes/resistor_bands.svg){ width="560" }
+  ![A resistor with four colour bands — red, red, brown, gold — each labelled with the value it represents: 2, 2, times 10, plus or minus 5 percent. An arrow above shows the reading direction, left to right. Below the resistor: 22 times 10 equals 220 ohms, plus or minus 5 percent.](images/resistor_color_codes/resistor_bands.svg){ width="560" }
   <figcaption>Red-red-brown-gold: the 220 Ω resistor from Digital Pins and Blink an LED. Two digits, a multiplier, and a tolerance.</figcaption>
 </figure>
 
@@ -48,9 +48,9 @@ Put the first two digits together, apply the multiplier, and you have the resist
 
 ## The Color-to-Number Key
 
-Ten colors stand for the ten digits, 0 through 9. The same colors, in the third position, mean "multiply by 10 to this power" instead:
+Ten colours stand for the ten digits, 0 through 9. The same colours, in the third position, mean "multiply by 10 to this power" instead:
 
-| Color | Digit | Multiplier |
+| Colour | Digit | Multiplier |
 |---|---|---|
 | Black | 0 | ×1 |
 | Brown | 1 | ×10 |
@@ -60,16 +60,16 @@ Ten colors stand for the ten digits, 0 through 9. The same colors, in the third 
 | Green | 5 | ×100,000 |
 | Blue | 6 | ×1,000,000 |
 | Violet | 7 | ×10,000,000 (rare) |
-| Gray | 8 | ×100,000,000 (rare) |
+| Grey | 8 | ×100,000,000 (rare) |
 | White | 9 | ×1,000,000,000 (rare) |
 | Gold | (none) | ×0.1 |
 | Silver | (none) | ×0.01 |
 
-The order of the ten digit colors is the part worth memorizing. A common mnemonic takes the first letter of each word: **B**etter **B**e **R**ight **O**r **Y**our **G**reat **B**ig **V**enture **G**oes **W**est, for **B**lack, **B**rown, **R**ed, **O**range, **Y**ellow, **G**reen, **B**lue, **V**iolet, **G**ray, **W**hite. The two B-words come in the same order as the colors: black (darkest) before brown.
+The order of the ten digit colours is the one thing to commit to memory, because it turns every resistor into a number on sight instead of a trip to the chart. A common mnemonic takes the first letter of each word: **B**etter **B**e **R**ight **O**r **Y**our **G**reat **B**ig **V**enture **G**oes **W**est, for **B**lack, **B**rown, **R**ed, **O**range, **Y**ellow, **G**reen, **B**lue, **V**iolet, **G**ray, **W**hite. The two B-words come in the same order as the colours: black (darkest) before brown.
 
-The **tolerance band** uses a separate, shorter set of colors:
+The **tolerance band** uses a separate, shorter set of colours:
 
-| Color | Tolerance |
+| Colour | Tolerance |
 |---|---|
 | Brown | ±1% |
 | Red | ±2% |
@@ -106,7 +106,7 @@ Result: **10,000 Ω, or 10 kΩ, ±5%**, the pull-down that holds that input pin 
 
 A resistor's bands aren't centred: they're clustered toward one end, with the tolerance band set apart near the other. That gap gives the reading direction. **Start from the end where the bands are bunched together**; the lone band, usually gold or silver, is the last one, the tolerance.
 
-If the gap is hard to see, look for gold or silver at one end. Neither can be a first digit, so a gold or silver band at the end is the tolerance band, and you read *away* from it.
+If the gap is hard to see, start from the clustered end: the digit bands sit close together, and the tolerance band stands apart. Gold or silver at one end confirms it, since neither can be a first digit, so you read *away* from that end. (Gold also appears as the ×0.1 multiplier, but then it sits inside the cluster, next to the tolerance band.)
 
 ### Five Bands: Precision Resistors
 
@@ -122,7 +122,9 @@ Real resistors come in values like 220 Ω, 330 Ω, and 470 Ω, and never 250 Ω.
 
 ## Safety
 
-!!! warning "Color bands tell you the resistance, not the power rating"
+The bands carry one number, and it's easy to read more into them than they say.
+
+!!! warning "Colour bands tell you the resistance, not the power rating"
     Two resistors can have identical bands and still be rated for very different power. A resistor's power rating (¼ W, ½ W, 1 W…) is almost never colour-coded; it's implied by physical size or given in the datasheet. Before reusing a salvaged resistor, confirm its power rating: an undersized resistor overheats even at the "correct" resistance ([Ohm's Law and Power](ohms_law.md#power-ratings) shows how to check).
 
 ---
@@ -179,7 +181,7 @@ Real resistors come in values like 220 Ω, 330 Ω, and 470 Ω, and never 250 Ω.
 
     1st digit → 2nd digit → multiplier → tolerance. Precision parts add a third digit for five bands.
 
--   **The Color Key**
+-   **The Colour Key**
 
     ---
 
@@ -213,7 +215,7 @@ The bands tell you the value. **[Resistor Types](resistor_types.md)** covers wha
 
 **Fundamentals**
 
-- [Resistor Color Code — SparkFun](https://learn.sparkfun.com/tutorials/resistor-color-codes) — an interactive band decoder covering 4-band, 5-band, and 6-band resistors
+- [Resistors: Decoding Resistor Markings — SparkFun](https://learn.sparkfun.com/tutorials/resistors/decoding-resistor-markings) — colour bands on 4-, 5- and 6-band resistors, and the codes printed on surface-mount parts
 
 **Related Articles**
 

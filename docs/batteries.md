@@ -1,7 +1,7 @@
 ---
 date: "2026-10-01 20:00"
 title: "Cells and Batteries: Chemistry, Capacity, and Care"
-description: "How cells and batteries work: EMF, capacity, internal resistance, series and parallel, eight common chemistries compared, and how to charge, store, and dispose of them safely."
+description: "How cells and batteries work: EMF, capacity, internal resistance, series and parallel, eight chemistries compared, and charging, storing, and disposing safely."
 ---
 
 # Cells and Batteries
@@ -29,6 +29,8 @@ The voltage a cell produces with nothing connected is called its **electromotive
 ---
 
 ## Idea One: Three Numbers That Describe a Cell
+
+Three numbers on a datasheet describe any cell: its voltage, its capacity, and its internal resistance.
 
 ### Voltage: Set by the Chemistry
 
@@ -174,7 +176,9 @@ Our own datasheet numbers sit inside those ranges: Energizer's alkaline AA store
 
 ### The Camera Puzzle, Solved
 
-A camera's flash charges in bursts of heavy current; Energizer's own digital-camera test pulses 1.5 W from each cell, roughly an amp at these voltages. At that current an alkaline cell's 150–300 mΩ of internal resistance throws away 0.15–0.30 V inside itself, leaving the camera 1.2–1.35 V, and the alkaline's usable capacity shrinks under the heavy load as well. The NiMH cell's 30 mΩ loses only 0.03 V, so it delivers a steady 1.17 V and keeps most of its capacity. The 1.5 V label describes the cell at rest; the camera only ever sees the cell at work.
+A camera's flash charges in bursts of heavy current; Energizer's own digital-camera test pulses 1.5 W from each cell, roughly an amp at these voltages. At that current an alkaline cell's 150–300 mΩ of internal resistance throws away 0.15–0.30 V inside itself, leaving the camera 1.2–1.35 V, and the alkaline's usable capacity shrinks under the heavy load as well. The NiMH cell's 30 mΩ loses only 0.03 V, so it delivers a steady 1.17 V and keeps most of its capacity.
+
+Fresh, the alkaline still looks ahead, so the shot count is decided later in the discharge. The camera shuts down when the cell voltage under load falls below a cutoff (the [current E91 datasheet](https://data.energizer.com/pdfs/E91NA0426.pdf)'s digital-camera test stops at 1.05 V per cell). Energizer's [internal resistance note](https://data.energizer.com/pdfs/batteryir.pdf) says resistance "will rise during discharge," so the alkaline's loss under each flash pulse grows as it drains, and it reaches the cutoff with much of its charge still inside; even at a steady 500 mA, its capacity chart shows only about half the charge it gives at 25 mA. The NiMH cell sits near 1.2 V under load for most of its 2,300 mAh, so it stays above the cutoff far longer. The 1.5 V label describes the cell at rest; the camera only ever sees the cell at work.
 
 That's also why NiMH cells are the usual choice over alkalines for heavy, repeated use: they can be recharged hundreds of times, and they hold up better under load.
 
@@ -241,7 +245,7 @@ Lead-acid batteries carry their own hazards, separate from lithium's.
 
 ??? question "4. Winter Field Day"
 
-    You're operating a portable station outdoors at −25 °C. Which AA chemistry is the best choice, and why?
+    Winter Field Day is an annual event where amateur radio operators set up battery-powered stations outdoors in January. You're running one at −25 °C. Which AA chemistry is the best choice, and why?
 
     ??? tip "Solution"
         **Lithium primary** (lithium iron disulfide). Energizer rates its lithium AA for use down to −40 °C, while alkaline and NiMH cells lose much of their capacity in the cold. It's also lighter.
@@ -318,9 +322,9 @@ A battery's voltage still sags as it runs down. **[Voltage Regulators](voltage_r
 
 **Datasheets**
 
-- [Energizer E91 Alkaline AA](https://data.energizer.com/pdfs/e91.pdf) — capacity versus current, internal resistance, and shelf life
-- [Energizer L91 Ultimate Lithium AA](https://data.energizer.com/pdfs/l91.pdf) — the lithium iron disulfide cell's temperature range and 25-year shelf life
-- [Energizer NH15 NiMH AA](https://data.energizer.com/pdfs/nh15-2300.pdf) — 2,300 mAh and its low internal resistance
+- [Energizer E91 Alkaline AA](https://web.archive.org/web/20261012085008/https://data.energizer.com/pdfs/e91.pdf) — capacity versus current, internal resistance, and shelf life
+- [Energizer L91 Ultimate Lithium AA](https://web.archive.org/web/20261027164624/https://data.energizer.com/pdfs/l91.pdf) — the lithium iron disulfide cell's temperature range and 25-year shelf life
+- [Energizer NH15 NiMH AA](https://web.archive.org/web/20250719080646/https://data.energizer.com/pdfs/nh15-2300.pdf) — 2,300 mAh and its low internal resistance
 - [Energizer: Battery Internal Resistance (PDF)](https://data.energizer.com/pdfs/batteryir.pdf) — what internal resistance is, and why it rises with discharge and cold
 
 **Safety and Recycling**

@@ -9,7 +9,7 @@ description: "How the I²C bus lets an Arduino talk to many sensors on two wires
 !!! abstract "Beginner"
     This article is in the **Communication** topic, after [Serial Communication](serial_communication.md). It uses [Pull-up and Pull-down Resistors](pull_resistors.md) and [Digital Pins](digital_io.md). No other prior knowledge required.
 
-An Arduino Uno can read eight temperature sensors using just two of its pins, the same two wires running past every sensor. Each sensor answers only when it's spoken to by name, and none of them ever talks over another. But leave out two small resistors and the same circuit does nothing at all: no sensor answers, and the code waits forever for a reply.
+An Arduino Uno can read eight temperature sensors using just two of its pins, the same two wires running past every sensor. Each sensor answers only when it's spoken to by name, and none of them ever talks over another. But leave out two small resistors and the same circuit does nothing at all: no sensor answers: depending on the library, the code either hangs waiting for a reply or reports a failure.
 
 That's **I²C** (inter-integrated circuit, said "I-squared-C" or "I-two-C"), a bus Philips Semiconductors created around 1980 for chips on the same board to talk to each other. Two ideas explain it:
 
@@ -63,7 +63,7 @@ Without the pull-ups, nothing ever lifts the lines HIGH. They sit LOW or drift, 
 The resistor's value is a balance, and the [ATmega328P datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf)'s two-wire bus requirements set both ends:
 
 - **Too small**, and a device can't pull the line low enough. A device must hold the line below 0.4 V while sinking 3 mA, so on 5 V the resistor must be at least (5 − 0.4) ÷ 0.003 ≈ **1.53 kΩ**.
-- **Too large**, and the line rises too slowly. Every wire and pin adds capacitance, and the pull-up has to charge it, an [RC time constant](capacitors.md) like any other. At 100 kHz the datasheet's limit is 1000 ns divided by the bus capacitance.
+- **Too large**, and the line rises too slowly. Every wire and pin adds capacitance, and the pull-up has to charge it, an [RC time constant](capacitors.md) like any other. At 100 kHz the datasheet's limit is 1000 ns divided by the bus capacitance. NXP's [I²C specification](https://www.nxp.com/docs/en/user-guide/UM10204.pdf) divides by a further 0.8473, because it times the rise from 30% to 70% of the supply, which allows a slightly larger resistor; the datasheet's simpler form errs on the safe side.
 
 <figure markdown>
   ![Three bars of allowed pull-up resistance on a 5 volt bus at 100 kilohertz, from the ATmega328P datasheet. The minimum for every row is 1.53 kilohms, set by the 3 milliamps a device can sink while holding the line below 0.4 volts. The maximum falls as the bus capacitance rises: 10 kilohms at 100 picofarads, 5 at 200, 2.5 at 400. A common 4.7 kilohm resistor sits inside the range for up to about 200 picofarads.](images/i2c/pullup_range.svg){ width="760" }
@@ -76,7 +76,7 @@ Each pin adds up to 10 pF by the same table, and the wires add more, so a short 
 
 ## Idea Two: A Clock and an Address
 
-[Serial Communication](serial_communication.md) had no clock: both ends agreed on a baud rate and the receiver timed each bit itself. I²C sends the timing on its own wire. The controller pulses SCL, and the receiver reads SDA on each pulse, whatever the speed. The common speeds are 100 kbit/s ("standard mode") and 400 kbit/s ("fast mode"), and the Arduino's `Wire.setClock()` accepts either ([Wire.setClock() reference](https://docs.arduino.cc/language-reference/en/functions/communication/wire/setclock/)).
+[Serial Communication](serial_communication.md) had no clock: both ends agreed on a baud rate and the receiver timed each bit itself. I²C sends the timing on its own wire. The controller pulses SCL, and the receiver reads SDA on each pulse, whatever the speed. The common speeds are 100 kbit/s ("standard mode") and 400 kbit/s ("fast mode"), and the Arduino's `Wire.setClock()` accepts either ([Wire.setClock() reference](https://docs.arduino.cc/language-reference/en/functions/communication/wire/setClock/)).
 
 ### START, Bits, ACK, STOP
 
@@ -114,7 +114,7 @@ The `MCP9808` is a digital temperature sensor, the kind [Temperature Sensors](te
 
 ### Is Anyone There? A Bus Scanner
 
-The ACK makes a quick test possible: call every address and see who answers. `Wire.endTransmission()` returns 0 when the address was acknowledged and 2 when it got a NACK ([Wire.endTransmission() reference](https://docs.arduino.cc/language-reference/en/functions/communication/wire/endtransmission/)).
+The ACK makes a quick test possible: call every address and see who answers. `Wire.endTransmission()` returns 0 when the address was acknowledged and 2 when it got a NACK ([Wire.endTransmission() reference](https://docs.arduino.cc/language-reference/en/functions/communication/wire/endTransmission/)).
 
 ``` cpp title="Scan the I2C bus for devices" linenums="1"
 #include <Wire.h>

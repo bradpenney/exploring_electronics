@@ -77,7 +77,7 @@ A free electron doesn't glide through the metal unimpeded. The atom cores it pas
 
 A crowd crossing a room is a good picture of this. How many people reach the far wall each second depends on two things: how many people are crossing, and how often each one gets bumped and has to start over. A big crowd in a room full of obstacles can move fewer people per second than a smaller crowd in a clear room.
 
-Both factors can be measured for real metals. This table puts each metal beside copper, using measured resistivities and free-electron counts (sources in [Further Reading](#further-reading)):
+Both factors can be measured for real metals. This table puts each metal beside copper, using measured free-electron counts and **resistivities** (how strongly the material itself resists current, worked through with real numbers further down). The last column, **conductivity**, is the opposite measure: how easily it carries current. Sources are in [Further Reading](#further-reading):
 
 | Metal | Valence electrons | Free electrons (relative to copper) | Time between collisions (relative to copper) | Conductivity (relative to copper) |
 |---|---|---|---|---|
@@ -103,7 +103,7 @@ So "one loose valence electron" is a good first answer to why copper, silver, an
 
 The collision picture makes a prediction: heat the metal, the atoms shake harder, collisions get more frequent, and resistance goes up. Metals do exactly that.
 
-Copper's resistance rises by about 0.39% for every degree Celsius. That sounds tiny until a wire warms up a lot. A 10 m run of household-size copper wire (2.08 mm² cross-section, the size known as 14 AWG) measures about 0.081 Ω at 20 °C. Run enough current through it to warm it to 70 °C and it measures about 0.096 Ω, close to 20% more.
+Copper's resistance rises by about 0.39% for every degree Celsius. That sounds tiny until a wire warms up a lot. A 10 m run of household-size copper wire (2.08 mm² cross-section, the size known as 14 AWG, from American Wire Gauge, the North American sizing system in which a smaller number means a thicker wire) measures about 0.081 Ω at 20 °C. Run enough current through it to warm it to 70 °C and it measures about 0.096 Ω, close to 20% more.
 
 That leads straight to a feedback loop. A wire carrying too much current heats up, the heat raises its resistance, and more resistance turns even more of the current into heat:
 

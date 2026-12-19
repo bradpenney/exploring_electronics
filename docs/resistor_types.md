@@ -1,7 +1,7 @@
 ---
 date: "2026-10-02 10:00"
 title: "Resistor Types: Fixed, Variable, Tapped, and Wire-Wound"
-description: "What's inside carbon, metal-film, and wire-wound resistors, what a temperature coefficient means, and how potentiometers, rheostats, trimmers, and tapped resistors work."
+description: "What's inside carbon, metal-film, and wire-wound resistors, what a temperature coefficient means, and how potentiometers, rheostats, and trimmers work."
 ---
 
 # Resistor Types

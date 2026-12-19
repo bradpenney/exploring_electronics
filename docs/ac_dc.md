@@ -1,7 +1,7 @@
 ---
 date: "2026-10-01 22:00"
 title: "AC vs DC: Alternating Current, Frequency, and RMS"
-description: "Why outlet power reverses 60 times a second, how a generator makes a sine wave, and why a '120 V' outlet actually peaks near 170 V. Frequency, RMS, and waveforms explained."
+description: "Why outlet power reverses 60 times a second, how a generator makes a sine wave, and why a '120 V' outlet peaks near 170 V. Frequency, RMS, and waveforms."
 ---
 
 # AC vs DC
@@ -14,7 +14,7 @@ A Canadian wall outlet is called "120 V". But measure its voltage moment by mome
 Two ideas answer it:
 
 1. **Alternating current reverses direction over and over.** How often it repeats is its **frequency**, measured in hertz, and the smooth shape it follows is a **sine wave**, which is exactly what a spinning generator produces.
-2. **RMS is the honest way to give an AC voltage one number.** It's the steady DC voltage that would heat a resistor just as much. For a sine wave it's 0.707 times the peak, which is where 120 comes from.
+2. **RMS is the honest way to give an AC voltage one number.** It's the steady DC voltage that would heat a resistor just as much. For a sine wave it's 0.707 times the peak (the highest voltage the wave reaches), which is where 120 comes from.
 
 ---
 
@@ -137,7 +137,7 @@ A radio signal is simply alternating current at a very high frequency: millions 
 The thresholds from [Current](current.md#safety-current-is-what-hurts) were measured for exactly this kind of current, 60 Hz AC, and the reversals make it worse: above about 16 mA, 60 Hz current clamps the muscles of the hand shut so the victim can't let go.
 
 !!! danger "Respect the Peak"
-    A 120 V outlet peaks at about 170 V, and a 240 V circuit at about 340 V. Insulation, capacitors, and other parts connected to mains must be rated for the peak, not the RMS. Never work on mains-powered circuits; every project on this site runs from batteries or USB.
+    A 120 V outlet peaks at about 170 V, and a 240 V circuit at about 340 V. Insulation, capacitors, and other parts connected to mains must be rated for the peak, not the RMS. Never work on mains-powered circuits; every project on this site runs at low voltage, from batteries, USB, or a bench power supply.
 
 ---
 

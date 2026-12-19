@@ -145,7 +145,7 @@ That loop of reading inputs and driving outputs is the heartbeat of nearly every
 
 ## The Same Idea on Every Board
 
-Once you understand digital pins on an Arduino, you understand them everywhere. Every microcontroller works this way: each digital pin can be set to INPUT or OUTPUT, reads or writes HIGH or LOW, and floats if you leave an input unconnected. An `ESP32`, a Raspberry Pi Pico, a micro:bit: same concept, same two jobs.
+Once you understand digital pins on an Arduino, you understand them everywhere. The same model carries over to other microcontrollers: each digital pin can be set to INPUT or OUTPUT, reads or writes HIGH or LOW, and floats if you leave an input unconnected. An `ESP32`, a Raspberry Pi Pico, a micro:bit: same concept, same two jobs.
 
 What changes from board to board is the detail, not the idea:
 
@@ -159,7 +159,7 @@ Learn it once here, and every new board is just a new set of numbers on a patter
 
 ## Safety
 
-Nothing on a 5V Arduino can hurt you, but two mistakes destroy pins, and both are easy to make.
+An Arduino's 5 V is far too low to give you a shock, but two mistakes destroy pins, and both are easy to make.
 
 !!! warning "A pin can supply only a little current, and only at its own voltage"
     A microcontroller pin is meant to drive small loads: an LED, or the input of another chip. An Arduino Uno pin is rated for about **20 mA**, and 40 mA is the absolute maximum before damage. A motor, a relay, a buzzer drawing real power, or a strip of LEDs will try to pull far more and can destroy the pin. When a load needs more current than a pin can give, the pin switches a transistor and the transistor switches the load; [Transistors](transistors.md) shows how.

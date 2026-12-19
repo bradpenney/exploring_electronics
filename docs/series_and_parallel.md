@@ -1,7 +1,7 @@
 ---
 date: "2026-06-02 21:56"
 title: "Series and Parallel Circuits"
-description: "Two wiring patterns govern every circuit ever built. Learn how series and parallel circuits work — why voltage divides in one and stays constant in the other."
+description: "Two wiring patterns underlie most circuits. Learn how series and parallel circuits work — why voltage divides in one and stays constant in the other."
 ---
 
 # Series and Parallel Circuits
@@ -11,7 +11,7 @@ description: "Two wiring patterns govern every circuit ever built. Learn how ser
 
 An old string of Christmas lights goes completely dark when one bulb dies. The lamps in a house don't: one burns out and every other one stays lit. The first is a series circuit, the second a parallel one.
 
-Two patterns, and every circuit ever built uses one, the other, or a combination of both. This article covers what's physically different between them, and how to predict what voltage, current, and resistance do in each.
+Two patterns, and almost every circuit you'll build uses one, the other, or a combination of both (a few, like bridge networks, need the more general tools that come later). This article covers what's physically different between them, and how to predict what voltage, current, and resistance do in each.
 
 ---
 
@@ -90,7 +90,7 @@ In a **series circuit**, current has exactly one path to follow. In a **parallel
 
 === "Parallel"
 
-    In a parallel circuit, two or more branches share the same two connection points: the supply and the return to ground. Current can flow through any branch independently of the others.
+    In a parallel circuit, two or more branches share the same two connection points: the supply and the return to ground (the supply's 0 V side). Current can flow through any branch independently of the others.
 
     In this circuit, the two switches are the parallel branches. A single current-limiting resistor before both switches, shared by both paths, limits the current through the LED. Press **either** switch and current flows through that branch. Press both and current flows through both branches simultaneously.
 
@@ -165,6 +165,8 @@ In a **series circuit**, current has exactly one path to follow. In a **parallel
 
 ## Series vs. Parallel at a Glance
 
+Side by side, the two patterns differ in every quantity:
+
 | | Series | Parallel |
 |---|---|---|
 | **Paths for current** | One | Multiple |
@@ -188,7 +190,7 @@ Most practical circuits combine the two topologies. Consider a row of indicator 
 
 Each resistor is in **series** with its LED and limits that LED's current. The two pairs are in **parallel** with each other, so each gets the full supply voltage independently.
 
-Recognising these nested patterns is what lets you look at a circuit and immediately understand what each part is doing.
+Recognizing these nested patterns is what lets you look at a circuit and immediately understand what each part is doing.
 
 ### Reducing a Network Step by Step
 
@@ -208,7 +210,7 @@ When every part is a resistor, nested series and parallel groups can be collapse
 2. **Add the series part:** 100 + 200 = 300 Ω in total, so the battery supplies 9 V ÷ 300 Ω = **30 mA**.
 3. **Work back out:** all 30 mA flows through R1, which takes 0.030 A × 100 Ω = 3 V. That leaves 6 V across the parallel pair, so R2 carries 6 V ÷ 300 Ω = 20 mA and R3 carries 6 V ÷ 600 Ω = 10 mA.
 
-The check closes the loop: 3 V + 6 V = 9 V around the circuit, and 20 mA + 10 mA = 30 mA into the junction. When a hand calculation passes both checks, it's right.
+The check closes the loop: 3 V + 6 V = 9 V around the circuit, and 20 mA + 10 mA = 30 mA into the junction, the point where the branches meet. When a hand calculation passes both checks, it's at least consistent: an arithmetic slip almost always shows up as a mismatch.
 
 ---
 

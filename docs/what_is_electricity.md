@@ -13,7 +13,7 @@ Pick up any USB charger and read the label. It says something like `5V ⎓ 2A`. 
 
 <figure markdown>
   ![A 3D circuit loop: a 5 volt battery drives current through a 220 ohm resistor and a lit green LED, and the current returns to ground at 0 volts.](images/what_is_electricity/circuit_loop.svg){ width="720" }
-  <figcaption>Every circuit is a loop: a source pushes, resistance limits, the load does the work, and the current returns.</figcaption>
+  <figcaption>Every circuit is a loop: a source pushes, resistance limits, the load (the lamp, motor, or other part the circuit exists for) does the work, and the current returns.</figcaption>
 </figure>
 
 ---
@@ -24,7 +24,7 @@ The 5V on the charger is there whether anything is plugged in or not: it's the p
 
 ???+ info "Definition: Voltage"
 
-    **Voltage** is the energy given to each unit of charge, measured between two points. One volt is one joule of energy per coulomb of charge. **Unit:** volts (V).
+    **Voltage** is the energy given to each unit of charge, measured between two points. One volt is one joule of energy (the standard unit of energy, about what it takes to lift an apple one metre) per coulomb of charge (a fixed, very large count of electrons: about 6.24 × 10¹⁸). **Unit:** volts (V).
 
 Voltage also goes by **potential difference**, by **electromotive force** (EMF) for the voltage a source produces, and, informally, by **electrical pressure**. Two ideas matter most. Voltage is *energy per charge*, so a 1.5 V cell gives each bit of charge the same push whether it's a tiny AAA or a big D cell. And voltage only exists *between two points*: every circuit picks a reference called ground (0 V) and measures everything else from it. A AA cell is 1.5 V, USB is 5 V, a car battery about 12.6 V, and a Canadian wall outlet 120 V.
 
@@ -91,7 +91,7 @@ The charger: 5 V × 2 A = **10 W**, which is what "10 W charger" means on the bo
 The same three quantities explain how electricity injures people. Voltage pushes, but current is what does the damage, and how much current a given voltage can push through someone depends on the resistance of their skin.
 
 !!! danger "Mains Voltage Is Lethal"
-    A Canadian wall outlet supplies 120 V AC, and some appliances use 240 V. The US National Institute for Occupational Safety and Health (NIOSH) notes that 20 mA through the body can be fatal. Circuit breakers protect the wiring, not people: they don't trip until far more current flows than it takes to stop a heart. Never connect mains voltage to a breadboard; use batteries or USB for all prototyping.
+    A Canadian wall outlet supplies 120 V AC (alternating current, which reverses direction 60 times a second), and some appliances use 240 V. The US National Institute for Occupational Safety and Health (NIOSH) notes that about 20 mA through the body can paralyze the breathing muscles, which is fatal if the current isn't stopped. Circuit breakers protect the wiring, not people: they don't trip until far more current flows than it takes to stop a heart. Never connect mains voltage to a breadboard; use batteries, USB, or a bench power supply for all prototyping.
 
 Body resistance is the key variable. NIOSH puts dry skin around 100,000 Ω and wet skin as low as 1,000 Ω. Run both through Ohm's Law at 120 V:
 

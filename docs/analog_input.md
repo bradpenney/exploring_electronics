@@ -17,6 +17,8 @@ Every microcontroller project so far on this site has read the world in two stat
 
 ## From Two States to 1,024
 
+A digital pin knows only HIGH and LOW. An analog pin measures the voltage in between, and reports it as one of 1,024 steps.
+
 <figure markdown>
   ![A 3D staircase of ADC steps from 0 to 5 volts. A sensor reading of 0.724 volts lands on step 148, which can be printed raw or converted back to 0.723 volts and 22.3 degrees Celsius.](images/analog_input/analog_read.svg){ width="720" }
   <figcaption>A sensor at 22.4 °C becomes step 148. Converting back gives 22.3 °C: the ADC can only resolve about half a degree.</figcaption>
@@ -27,15 +29,17 @@ A digital pin's `digitalRead()` can only ever return two answers. An **analog pi
 The circuit inside the microcontroller that does the measuring is an **analog-to-digital converter (ADC)**. The Uno's ADC has 10 bits of resolution: it divides the 0–5V range into 1,024 steps of about 4.9 mV and reports which step the voltage falls in, from `0` at 0V to `1023` at the top of the range. That raw number is what `analogRead()` returns: a position on the 1,024-step scale, not yet a voltage or a temperature.
 
 !!! tip "Why 1,024 and not a rounder number"
-    1,024 is \( 2^{10} \): every value a 10-digit binary number can hold, which is what "10-bit ADC" means. The chip stores each reading as a 10-bit binary number.
+    1,024 is \( 2^{10} \): every value a 10-bit binary number (ten binary digits) can hold, which is what "10-bit ADC" means. The chip stores each reading as a 10-bit binary number.
 
 ---
 
 ## What You'll Build
 
+The circuit is one temperature sensor wired to one analog pin.
+
 <figure markdown>
   ![An Arduino Uno on a breadboard wired to a black TO-92-packaged MCP9700A temperature sensor, connected by jumper wires to the 5V rail, ground rail, and analog pin A0. Three LEDs are also visible on the board, wired but not yet used.](images/temp_sensor_circuit.jpg){ width="600" }
-  <figcaption>The MCP9700A wired straight to an Arduino: VDD to the 5V rail, GND to ground, VOUT to A0. No resistor is needed, because the pin only measures a voltage. (The three LEDs are for [Building a Threshold Ladder](threshold_output.md); ignore them for now.)</figcaption>
+  <figcaption>The MCP9700A wired straight to an Arduino: VDD to the 5V rail, GND to ground, VOUT to A0. No resistor is needed, because the pin only measures a voltage. (The three LEDs are for <a href="../threshold_output/">Building a Threshold Ladder</a>; ignore them for now.)</figcaption>
 </figure>
 
 Drawn as a schematic:
@@ -83,11 +87,13 @@ void loop() {
 4. Applies the `MCP9700A`'s formula from [Temperature Sensors](temperature_sensors.md): subtract the 500 mV offset, then divide by 10 mV/°C, done here as `× 100` because the voltage is in volts, not millivolts.
 
 <figure markdown>
-  ![Five 3D blocks in a row: a temperature of 22.4 degrees becomes a sensor output of 0.724 volts (500 millivolts plus 10 millivolts per degree), which analogRead reports as 148; the sketch converts that back to 0.723 volts and 22.3 degrees. The tenth of a degree lost is the size of one ADC step.](images/analog_input/conversion_chain.svg){ width="760" }
+  ![Five 3D blocks in a row: a temperature of 22.4 degrees becomes a sensor output of 0.724 volts (500 millivolts plus 10 millivolts per degree), which analogRead reports as 148; the sketch converts that back to 0.723 volts and 22.3 degrees. The tenth of a degree lost comes from rounding down to a whole ADC step; each step is about half a degree.](images/analog_input/conversion_chain.svg){ width="760" }
   <figcaption>Two conversions in the sensor and the ADC, two in the sketch to undo them.</figcaption>
 </figure>
 
 `sensorVal` is an `int` because `analogRead()` always returns a whole number: there's no fractional ADC step. `voltage` and `temperature` are `float` (decimal numbers), because once the arithmetic starts, a fraction of a degree is a real answer.
+
+The `× 5.0` assumes the 5 V rail is exactly 5.000 V, because the ADC measures against that rail. A USB port only promises somewhere between 4.75 V and 5.25 V. If the rail actually sits at 4.8 V, the same 0.724 V reads as 154 instead of 148, and the sketch reports about 25.2 °C instead of 22.4 °C. Measuring the rail with a multimeter and putting that number in place of `5.0` removes most of the error; switching the ADC to the Uno's internal 1.1 V reference with `analogReference(INTERNAL)` removes the dependence on the rail altogether. Electrical noise is a separate problem: it can make the reading hop by a step between loops, and averaging several readings smooths that out.
 
 ---
 

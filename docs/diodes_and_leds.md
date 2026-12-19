@@ -1,7 +1,7 @@
 ---
 date: "2026-10-02 16:00"
 title: "Diodes and LEDs: One-Way Valves for Current"
-description: "How a diode lets current through one way only, why every LED colour has its own forward voltage, how to size an LED resistor properly, and what diodes do in real circuits."
+description: "How a diode passes current one way only, why every LED colour has its own forward voltage, how to size an LED resistor, and what diodes do in circuits."
 ---
 
 # Diodes and LEDs
@@ -83,7 +83,7 @@ The energy of one photon is \( E = hc / \lambda \), where h is Planck's constant
 
 <figure markdown>
   ![Three LEDs placed along a visible spectrum. Blue at 465 nanometres: photon energy 2.67 electron-volts, forward voltage 3.3 volts. Green at 568: 2.18 electron-volts, 2.2 volts. Red at 640: 1.94 electron-volts, 1.85 volts. Bluer light carries more energy per photon and needs a higher forward voltage.](images/diodes_and_leds/colour_voltage.svg){ width="760" }
-  <figcaption>Datasheet forward voltages beside the photon energy of each colour. Blue LEDs need the extra margin to overcome losses in their materials.</figcaption>
+  <figcaption>Datasheet forward voltages beside the photon energy of each colour. Red and green sit close to their photon energy; blue needs about 0.6 V more, dropped across the resistance of its own layers and contacts rather than turned into light.</figcaption>
 </figure>
 
 | LED (Kingbright WP7113 series) | Wavelength | Photon energy | Forward voltage at 20 mA |
@@ -154,7 +154,7 @@ All diodes are one-way valves; they differ in what they're optimized for.
 
     ---
 
-    **Built for:** current and reverse voltage. The `1N4001` to `1N4007` carry 1 A, survive a 30 A surge for one cycle, and block 50 V to 1,000 V.
+    **Built for:** current and reverse voltage. The `1N4001` to `1N4007` carry 1 A, survive a 30 A surge for one cycle, and block 50 V to 1,000 V in reverse. That reverse rating is the **peak inverse voltage** (PIV), the largest reverse voltage the diode can block without breaking down; the onsemi datasheet calls it the peak repetitive reverse voltage.
 
     **Use:** turning AC into DC in power supplies; reverse-polarity protection.
 
@@ -206,7 +206,7 @@ Almost every diode in a circuit is doing one of a handful of jobs, and each is a
 
 ### Reverse-Polarity Protection
 
-Connect a radio's power leads the wrong way round and its electronics can be destroyed in an instant. A diode in series with the positive lead stops that: connected correctly it conducts, reversed it blocks. This is the reason a diode appears in the power lead of so much mobile gear, and a classic amateur radio exam question.
+Connect a radio's power leads the wrong way round and its electronics can be destroyed in an instant. A diode in series with the positive lead stops that: connected correctly it conducts, reversed it blocks. This is the reason a diode appears in the power lead of so much mobile gear, and a question on the Canadian amateur radio Basic exam ([Exploring Radio](https://radio.bradpenney.io/start_here/) maps the exam to these articles).
 
 <figure markdown>
   ![Schematic: a 13.8 volt supply, a diode in series with the positive lead, and a load labelled radio.](images/schematics/polarity_protection.svg){ width="420" }

@@ -1,7 +1,7 @@
 ---
 date: "2026-10-02 19:00"
 title: "Transistors: Small Currents Controlling Large Ones"
-description: "How a transistor lets a tiny current or voltage control a large one: bipolar and field-effect transistors, switching a 12 V load from an Arduino pin, and amplifying."
+description: "How a transistor lets a tiny current or voltage control a large one: bipolar and field-effect types, switching a 12 V load from an Arduino pin, and amplifying."
 ---
 
 # Transistors
@@ -27,7 +27,7 @@ The picture is a wide water pipe with a gate in it, and a thin side pipe that wo
   <figcaption>The small flow never joins the big one's job; it only sets how wide the gate opens.</figcaption>
 </figure>
 
-A **transistor** is that arrangement in silicon, with three terminals. Two carry the main current; the third controls it. There are two great families, built differently, and both appear on the amateur radio exam.
+A **transistor** is that arrangement in silicon, with three terminals. Two carry the main current; the third controls it. There are two great families, built differently, and both appear on the Canadian amateur radio Basic exam ([Exploring Radio](https://radio.bradpenney.io/start_here/) maps the exam to these articles).
 
 ### Bipolar Transistors: NPN and PNP
 
@@ -59,7 +59,7 @@ The most common kind is the **MOSFET** (metal-oxide-semiconductor FET). Its gate
 
 Put a positive voltage on an N-channel MOSFET's gate and its field draws electrons into the P-type silicon just under the oxide, forming an N-type channel that joins source to drain. Above the **gate threshold voltage**, current flows; below it, none does. Because the gate sits on an insulator, essentially **no current flows into the gate** once it's charged: Infineon rates the `IRLZ44N`'s gate leakage at no more than 100 nA. That's what makes a FET a **high-impedance** device: it controls amps while drawing almost nothing from whatever drives it.
 
-The older **junction FET (JFET)** uses a reverse-biased PN junction as its gate instead of an oxide layer. Its channel is open with the gate at 0 V, and *more* reverse bias on the gate widens the junction's depletion zone into the channel and squeezes it shut:
+The older **junction FET (JFET)** uses a reverse-biased PN junction as its gate instead of an oxide layer. Its channel is open with the gate at 0 V, and *more* reverse bias on the gate (voltage applied the junction's blocking way round) widens the junction's depletion zone, the region emptied of free carriers that [Diodes and LEDs](diodes_and_leds.md) describes, into the channel and squeezes it shut:
 
 <figure markdown>
   ![Three views of an N-channel JFET. At 0 volts on the gate the channel between source and drain is wide open. At minus 1 volt the reverse-biased gate junction's depletion zones squeeze it narrower and less current flows. Further negative, the zones meet and pinch the channel off.](images/transistors/jfet.svg){ width="760" }
@@ -79,7 +79,7 @@ Back to the NPN transistor driving the fan. As the base current rises from zero,
 
 - **Cutoff:** no base current, no collector current. The transistor is an open switch.
 - **Active:** the collector current is h<sub>FE</sub> times the base current. Small changes in base current make proportionally larger changes in collector current. This is the amplifier region.
-- **Saturation:** the transistor is fully on, with only a few tenths of a volt across it. More base current can't raise the collector current any further, because the load now limits it: the fan's 80 Ω across 12 V allows about 146 mA, and that's all there is.
+- **Saturation:** the transistor is fully on, with only a few tenths of a volt across it. More base current can't raise the collector current any further, because the load now limits it: the fan's 80 Ω across the 11.7 V left after the transistor's 0.3 V allows 11.7 ÷ 80 ≈ 146 mA, and that's all there is.
 
 A transistor driven back and forth between cutoff and saturation behaves like a switch, which is how almost every transistor in a computer and a microcontroller is used.
 
@@ -100,7 +100,7 @@ Excessive heat is the commonest way transistors die, and a switch left halfway o
 
 ### Switching the Fan with an NPN Transistor
 
-To be sure of saturation, designers don't rely on the typical gain. The `P2N2222A` datasheet guarantees its 0.3 V saturation voltage at 150 mA with a base current of 15 mA, a "forced gain" of just 10, and that's the usual rule of thumb for a hard switch.
+To be sure of saturation, designers don't rely on the typical gain. The `P2N2222A` datasheet guarantees its 0.3 V saturation voltage at 150 mA with a base current of 15 mA, a "forced gain" (collector current divided by base current) of just 10, and that's the usual rule of thumb for a hard switch.
 
 <figure markdown>
   ![Schematic: an Arduino pin drives the base of a P2N2222A NPN transistor through a 270 ohm resistor. The emitter goes to ground. The collector connects to the bottom of a 12 volt fan whose top goes to plus 12 volts, with a 1N4001 diode across the fan, cathode to plus 12 volts.](images/schematics/npn_switch.svg){ width="520" }
@@ -128,7 +128,7 @@ Three details matter:
 - **The gate resistor.** The gate is a capacitor, so at the instant the pin switches it draws a brief rush of current to charge it. 220 Ω limits that to 5 ÷ 220 ≈ 23 mA for a moment.
 - **The pull-down.** While an Arduino resets or boots, its pins are inputs, and a floating gate could leave the MOSFET half-on, the hottest place to be. The 10 kΩ holds the gate at 0 V until the sketch takes over, the same idea as [Pull-up and Pull-down Resistors](pull_resistors.md).
 
-Fully on, a MOSFET behaves like a small resistor, so its heat is \( I^2 R \). At the fan's 146 mA, the `IRLZ44N` dissipates about half a milliwatt. At 5 A it would dissipate 0.625 W, and with no heatsink its junction-to-air thermal resistance of 62 °C per watt means a rise of about 39 °C: warm, but fine. The headline "47 A" on the datasheet assumes the case is held at 25 °C on a large heatsink, which a hobby build never achieves.
+Fully on, a MOSFET behaves like a small resistor, so its heat is \( I^2 R \). At the fan's 146 mA, the `IRLZ44N` dissipates about half a milliwatt. At 5 A it would dissipate 0.625 W, and with no heatsink (a metal block that draws heat away) its junction-to-air thermal resistance of 62 °C per watt means a rise of about 39 °C: warm, but fine. The headline "47 A" on the datasheet assumes the case is held at 25 °C on a large heatsink, which a hobby build never achieves.
 
 ### Amplifying
 
@@ -165,7 +165,7 @@ A handful of transistors cover nearly every hobby job, and the pin order differs
 
     `P2N2222A` (NPN: 40 V, 600 mA, 625 mW) and its PNP partners in the same TO-92 shape ([Package Types](package_types.md) covers the packages).
 
-    **Use:** switching LEDs, relays, and small fans; amplifying audio and radio signals. Its 300 MHz gain-bandwidth product makes it useful well into radio frequencies.
+    **Use:** switching LEDs, relays, and small fans; amplifying audio and radio signals. Its 300 MHz gain-bandwidth product (roughly, the frequency at which its gain falls to 1) makes it useful well into radio frequencies.
 
 -   :material-flash: **Logic-level power MOSFET**
 
@@ -224,7 +224,7 @@ Transistors at hobby voltages can't hurt you, but they can destroy themselves, a
     A `P2N2222A` will switch a 12 V relay coil drawing 60 mA from a 5 V pin. Using a forced gain of 10 and 0.8 V for the base, what base resistor?
 
     ??? tip "Solution"
-        The base needs 60 ÷ 10 = 6 mA. \( R_B = (5 - 0.8) / 0.006 = 700\ \Omega \); the next E12 value **down**, 680 Ω, gives 6.2 mA and guarantees saturation (rounding *up* would starve the base). Fit a flyback diode across the coil.
+        The base needs 60 ÷ 10 = 6 mA. \( R_B = (5 - 0.8) / 0.006 = 700\ \Omega \); the next E12 value **down**, 680 Ω, gives 6.2 mA, a forced gain of 60 ÷ 6.2 ≈ 9.7, just inside the usual 10:1 rule for driving a transistor hard into saturation (rounding *up* would starve the base). Fit a flyback diode across the coil.
 
 ??? question "3. Which Terminal Is Which?"
 

@@ -19,9 +19,13 @@ The articles assume [Digital Pins](digital_io.md) and the serial monitor from [a
 
 ## 1. Point to Point
 
+The simplest link connects exactly two devices.
+
 - **[Serial Communication](serial_communication.md)** — one bit at a time with no clock, only an agreed baud rate; framing, wiring TX to RX, and voltage levels
 
 ## 2. Shared Buses
+
+When one board has several devices to talk to, a shared bus saves pins.
 
 - **[I²C](i2c.md)** — many devices on two wires: open-drain lines and pull-ups, a clock, addresses, and reading an MCP9808 sensor
 - **[SPI](spi.md)** — fast, full-duplex transfers with a chip-select wire per device, clock modes, and reading an MCP3008 converter

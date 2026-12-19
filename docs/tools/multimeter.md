@@ -1,7 +1,7 @@
 ---
 date: "2026-10-04 12:00"
 title: "Using a Multimeter: Dial, Jacks, Fuses, and Safety"
-description: "How a multimeter works: why the jacks matter more than the dial, what the fuse and CAT rating protect, auto-ranging and accuracy, and the habits that keep readings honest."
+description: "How a multimeter works: why the jacks matter more than the dial, what the fuse and CAT rating protect, auto-ranging, accuracy, and habits for honest readings."
 ---
 
 # Using a Multimeter
@@ -13,7 +13,7 @@ Touch a multimeter's probes across a 12.6 V car battery and the display reads 12
 
 Two ideas explain it:
 
-1. **The jacks decide what the meter is.** With the red lead in the voltage jack, the meter is an enormous resistance placed across whatever it touches. In the current jack, it's a resistance of a few hundredths of an ohm, close to a plain wire. The dial only chooses what the display shows.
+1. **The jacks decide what the meter is.** With the red lead in the voltage jack, the meter is an enormous resistance placed across whatever it touches. In the current jack, it's a resistance of a few hundredths of an ohm, close to a plain wire. The dial selects the measurement and range (switching in the right internal parts as it does), but it can't undo what the jack has made the meter.
 2. **The fuse and the measurement category are what make a mistake survivable.** Every meter will eventually be connected wrongly. What happens next depends on parts most people never look at when they buy one.
 
 The car battery puzzle is solved in the first half, and the parts that rescue it in the second.
@@ -80,7 +80,7 @@ Each function is taught where its quantity is:
 
 ## Idea One: The Jacks Decide What the Meter Is
 
-[Measuring Current](../current.md#measuring-current) explained why the two jobs need opposite designs: a voltmeter must barely disturb the circuit it bridges, and an ammeter must barely disturb the loop it joins. A real meter's specifications show how far apart those two designs are. The [Fluke 114–117 specifications](https://media.fluke.com/ce54d963-3be9-4e70-8a3e-b1060070fdfd_original%20file.pdf) give a DC volts input impedance of more than **10 MΩ**, and a "burden voltage" on the 10 A input of 37 mV per amp, which works out to about **0.037 Ω**. The two roles are some 270 million times apart.
+[Measuring Current](../current.md#measuring-current) explained why the two jobs need opposite designs: a voltmeter must barely disturb the circuit it bridges, and an ammeter must barely disturb the loop it joins. A real meter's specifications show how far apart those two designs are. The [Fluke 114–117 specifications](https://media.fluke.com/ce54d963-3be9-4e70-8a3e-b1060070fdfd_original%20file.pdf) give a DC volts input impedance (the resistance the meter presents to the circuit) of more than **10 MΩ**, and a "burden voltage" (the voltage the meter itself drops while measuring current) on the 10 A input of 37 mV per amp, which works out to about **0.037 Ω**. The two roles are some 270 million times apart.
 
 <figure markdown>
   ![Two panels of 3D bars on log scales for a meter's probes across a 12.6 volt battery. With the leads in the volts jack, the meter is 10 megohms and allows 1.26 microamps, which is harmless. With the leads in the amps jack, it is 0.037 ohms and would allow about 340 amps, a short circuit that only the meter's 11 amp fuse stops.](../images/multimeter/two_roles.svg){ width="760" }
@@ -137,12 +137,14 @@ The second protection is against something a battery never produces: brief volta
 | **CAT II** | Outlets and long branch circuits, plug-in appliances | 4,000 V |
 | **CAT 0** | Protected electronics, battery-powered circuits | 2,500 V |
 
+CAT 0 covers circuits with no direct connection to the mains at all, which is where everything on a battery-powered breadboard sits; older guides and meters label the same idea CAT I.
+
 Two consequences follow:
 
 - **The category matters more than the voltage.** Fluke's guide compares a CAT III 600 V meter with a CAT II 1000 V one: both are tested with 6,000 V spikes, but the CAT III test source has a sixth of the resistance (2 Ω against 12 Ω), so it delivers six times the current. The CAT III meter is the better-protected one despite the lower voltage on its label.
-- **A rating means nothing without independent testing.** Manufacturers can self-certify a category. Look for the mark of an independent testing laboratory, such as CSA, UL, or TÜV, rather than wording like "designed to meet."
+- **A rating is only as good as the testing behind it.** Manufacturers can self-certify a category. Look for the mark of an independent testing laboratory, such as CSA, UL, or TÜV, rather than wording like "designed to meet."
 
-Every circuit on this site is battery-powered and sits in the lowest category. The rating matters the day a meter is used near the house wiring, which is also the day it most needs to be right.
+Every project on this site runs at low voltage, from batteries, USB, or a bench power supply, so it sits in the lowest category. The rating matters the day a meter is used near the house wiring, which is also the day it most needs to be right.
 
 ---
 
@@ -163,7 +165,7 @@ Every reading also carries an accuracy, given as a percentage of the reading plu
 
 So the true voltage is somewhere from about 9.20 V to 9.34 V. The last digit on the display is resolution, not certainty; that's worth remembering when a reading disagrees with a calculation by a hundredth of a volt.
 
-The same specification sheet explains a puzzle new meter owners often meet: on AC volts, a true-RMS meter can show a small, wandering, non-zero number with its probes touching nothing. Its AC ranges are only specified from 1% of the range upward, so a few counts of noise on an open input are normal, not a fault.
+The same specification sheet explains a puzzle new meter owners often meet: on AC volts, a true-RMS meter (one that computes the heating-equivalent [RMS](../ac_dc.md) value of any waveform, not just a clean sine wave) can show a small, wandering, non-zero number with its probes touching nothing. Its AC ranges are only specified from 1% of the range upward, so a few counts of noise on an open input are normal, not a fault.
 
 ---
 

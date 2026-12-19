@@ -80,7 +80,7 @@ A 9 V battery is exactly this. Its standard designation from the International E
 
 Energy per coulomb only means something once two places are named: where the coulomb starts and where it ends. That's the second idea, and it's the one that explains the bird.
 
-A voltmeter always has two probes for this reason. Touch both to the same wire and it reads zero, even if that wire is live, because there's no difference in energy per coulomb between two points on one wire. Touch one probe to the wire and the other to ground, and the full difference appears.
+A voltmeter always has two probes for this reason. Touch both to the same wire and it reads zero, even if that wire is live, because there's no difference in energy per coulomb between two points on one wire. Touch one probe to the wire and the other to ground (the earth connection that a building's wiring treats as 0 V, explained properly below), and the full difference appears.
 
 <figure markdown>
   ![Two voltmeters on a live 120 volt wire. The left meter has both probes touching the wire and reads 0.0. The right meter has one probe on the wire and the other on the ground bar below and reads 120.0.](images/voltage/two_points.svg){ width="720" }
@@ -182,7 +182,7 @@ The two ideas also explain how electricity injures people. Voltage is the push; 
 A static shock off a doorknob can be thousands of volts (a spark that jumps a few millimetres of air needs several thousand, since dry air breaks down at about 3,000 V per millimetre), yet it's harmless. There's so little charge behind it that the current lasts a tiny fraction of a second. A wall outlet is only 120 V, but it's backed by the grid: it can keep pushing current through skin for as long as the contact lasts, which is what stops hearts. [What Is Electricity?](what_is_electricity.md#safety-where-the-numbers-matter) works through the numbers for dry and wet skin.
 
 !!! danger "Mains Voltage Can Kill"
-    A Canadian outlet supplies 120 V AC, and some appliances use 240 V. Both can drive a lethal current through the body. Never open mains-powered equipment, never connect mains to a breadboard, and never assume a wire is dead because a switch is off. Every project on this site runs from batteries or USB.
+    A Canadian outlet supplies 120 V AC, and some appliances use 240 V. Both can drive a lethal current through the body. Never open mains-powered equipment, never connect mains to a breadboard, and never assume a wire is dead because a switch is off. Every project on this site runs at low voltage, from batteries, USB, or a bench power supply.
 
 Low voltage is not the same as harmless, either. A 12 V car battery can't push a dangerous current through dry skin, but it can deliver hundreds of amps through a dropped wrench that bridges its terminals, which gets the wrench red-hot in seconds and can make the battery explode.
 
@@ -290,7 +290,7 @@ Voltage is the push; what moves when it pushes is current. **[Current](current.m
 
 **Datasheets**
 
-- [Energizer E91 AA Datasheet](https://data.energizer.com/pdfs/e91.pdf) — nominal 1.5 V, the capacity-versus-drain chart, and the discharge curves behind this article's 11 kJ estimate
+- [Energizer E91 AA Datasheet](https://web.archive.org/web/20261012085008/https://data.energizer.com/pdfs/e91.pdf) — nominal 1.5 V, the capacity-versus-drain chart, and the discharge curves behind this article's 11 kJ estimate
 - [Energizer 522 9 V Datasheet](https://data.energizer.com/pdfs/522.pdf) — the IEC 6LR61 designation for a six-cell 9 V battery
 
 **Real-World Voltages**

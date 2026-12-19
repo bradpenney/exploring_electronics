@@ -101,7 +101,7 @@ Connect a load and it forms a new divider with that hidden 5 kΩ. For the 1 kΩ 
 
 \[ V_{\text{out}} = 4.5\ \text{V} \times \frac{1\ \text{k}\Omega}{5\ \text{k}\Omega + 1\ \text{k}\Omega} = 0.75\ \text{V} \]
 
-Same answer, one line. This simplification is called the **Thévenin equivalent**, after the French telegraph engineer Léon Charles Thévenin, and it works for any circuit built from resistors and sources, not just dividers.
+Same answer, one line. This simplification is called the **Thévenin equivalent**, after the French telegraph engineer Léon Charles Thévenin, and it works for any linear circuit built from resistors and sources, not just dividers.
 
 ### The Puzzle, Solved
 
@@ -186,7 +186,7 @@ Three checks make it a good design:
 
 <figure markdown>
   ![Three 3D scale columns linked by dashed lines. A 12.6 volt battery becomes 4.2 volts at the A0 pin and an analogRead value of 860. The 15 volt maximum becomes 5 volts at the pin and reads 1023, the top of the scale.](images/voltage_divider/monitor_scales.svg){ width="760" }
-  <figcaption>Two conversions: the divider divides by three, and the analog-to-digital converter turns volts into a number.</figcaption>
+  <figcaption>Two conversions: the divider divides by three, and the analog-to-digital converter (ADC, the circuit inside the chip that measures a voltage) turns volts into a number.</figcaption>
 </figure>
 
 The sketch undoes both conversions to report the battery voltage:
@@ -227,7 +227,7 @@ Its output resistance changes as you turn it: zero at either end, and largest in
 
 ## Safety: When a Divider Fails
 
-A divider connected to a higher voltage than its load can survive is only as safe as its resistors. In the battery monitor, the top resistor is the only thing standing between 12.6 V and a pin rated to an absolute maximum of 0.5 V above the chip's supply, 5.5 V on an Uno ([ATmega328P datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf), Absolute Maximum Ratings).
+A divider connected to a higher voltage than its load can survive is only as safe as its resistors. In the battery monitor, the top resistor is the only thing standing between 12.6 V and a pin rated to an absolute maximum (the datasheet's limit beyond which damage can occur) of 0.5 V above the chip's supply, 5.5 V on an Uno ([ATmega328P datasheet](https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf), Absolute Maximum Ratings).
 
 !!! warning "A Wiring Slip Puts the Full Voltage on the Pin"
     If R1 is shorted, skipped, or the wires to A0 and the battery are swapped, the pin sees the whole battery voltage with nothing to limit the current, and the microcontroller can be destroyed. If R2 comes loose, the pin is fed through R1 alone and rises above the chip's supply, held down only by its internal protection diodes. Check the wiring with the battery disconnected, and measure the divider's output with a multimeter before connecting it to the Arduino.
@@ -257,7 +257,7 @@ A divider connected to a higher voltage than its load can survive is only as saf
 
         \[ 5\ \text{V} \times \frac{2\ \text{k}\Omega}{1\ \text{k}\Omega + 2\ \text{k}\Omega} \approx 3.33\ \text{V} \]
 
-        and draws 5 V ÷ 3 kΩ ≈ 1.7 mA. To draw less, scale both up: 10 kΩ and 20 kΩ give the same 3.33 V at about 0.17 mA. This pair is the classic way to bring a 5 V signal down for a 3.3 V chip's input.
+        and draws 5 V ÷ 3 kΩ ≈ 1.7 mA, over the 1 mA budget: the ratio is right, but this first pair is deliberately too small. To draw less, scale both up: 10 kΩ and 20 kΩ give the same 3.33 V at about 0.17 mA. This pair is the classic way to bring a 5 V signal down for a 3.3 V chip's input.
 
 ??? question "3. A Loaded Divider"
 
@@ -297,7 +297,7 @@ A divider connected to a higher voltage than its load can survive is only as saf
     Someone proposes powering a 5 V board that draws about 50 mA from a 9 V battery through a divider. Explain in a sentence or two what goes wrong, and what to use instead.
 
     ??? tip "Solution"
-        The board looks like a load of about 100 Ω, so the divider's output resistance would have to be around 10 Ω for the voltage to hold, which wastes more power in the resistors than the board uses (about 1.8 W for a 20 Ω over 25 Ω pair), and the voltage still changes as the board's current does. A voltage regulator holds the output steady regardless of the load and is the right part for supplying power.
+        The board looks like a load of about 100 Ω, so the divider's output resistance would have to be about 11 Ω (a ninth of the load) for the voltage to hold within 10%, which wastes more power in the resistors than the board uses (about 1.8 W for a 20 Ω over 25 Ω pair), and the voltage still changes as the board's current does. A voltage regulator holds the output steady regardless of the load and is the right part for supplying power.
 
 ---
 

@@ -119,7 +119,7 @@ A bench supply's datasheet answers a handful of questions. The [Rigol DP832](htt
 
     ---
 
-    **Why it matters:** sensitive analog and radio circuits hear it. The DP832, a linear supply, specifies under 350 µV rms, 2 mV peak to peak.
+    **What it is:** the small leftover wobble riding on the DC output. **Why it matters:** sensitive analog and radio circuits hear it. The DP832, a linear supply, specifies under 350 µV rms, 2 mV peak to peak.
 
 -   **Readback accuracy**
 
@@ -131,7 +131,7 @@ A bench supply's datasheet answers a handful of questions. The [Rigol DP832](htt
 
     ---
 
-    **Why it matters:** over-voltage and over-current protection switch the output off if a setting is exceeded, guarding against a knob turned too far.
+    **Why it matters:** over-voltage protection (OVP) and over-current protection (OCP) switch the output off if a setting is exceeded, guarding against a knob turned too far.
 
 -   **Sense terminals**
 
@@ -197,7 +197,7 @@ A bench supply is a mains-powered instrument whose output is usually safe to tou
     A DP832 reads 3 mA on its current display. With a current readback accuracy of ±(0.15% + 5 mA), what could the real current be?
 
     ??? tip "Solution"
-        ±(0.0015 × 3 mA + 5 mA) ≈ ±5 mA, so anything from 0 to about 8 mA. At this level the display is little more than a hint; measure with a multimeter in series.
+        ±(0.0015 × 3 mA + 5 mA) ≈ ±5 mA, so anything from −2 mA to about 8 mA on paper. The supply is only sourcing current, so the negative end means nothing: the real range is 0 to about 8 mA. At this level the display is little more than a hint; measure with a multimeter in series.
 
 ??? question "4. Lead Drop"
 

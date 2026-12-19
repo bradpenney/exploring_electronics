@@ -62,7 +62,7 @@ Magnets come in three broad kinds, defined by whether their magnetism lasts:
 
     ---
 
-    Keep their magnetism indefinitely. **Ferrite** (ceramic) magnets are cheap and common in fridge magnets and loudspeakers; **alnico** (aluminium, nickel, cobalt) was common in older equipment; **neodymium** magnets are the strongest ordinary magnets made. Wikipedia's [Magnet](https://en.wikipedia.org/wiki/Magnet) article sorts magnetic materials into "soft" ones like annealed iron, "which can be magnetized but do not tend to stay magnetized," and "hard" ones, "which do": permanent magnets are made from the hard kind, which is why one is far more likely to be steel than brass, copper, or aluminium, none of which is magnetic at all.
+    Keep their magnetism for years in normal use; heat and strong opposing fields can weaken them. **Ferrite** (ceramic) magnets are cheap and common in fridge magnets and loudspeakers; **alnico** (aluminum, nickel, cobalt) was common in older equipment; **neodymium** magnets are the strongest ordinary magnets made. Wikipedia's [Magnet](https://en.wikipedia.org/wiki/Magnet) article sorts magnetic materials into "soft" ones like annealed iron, "which can be magnetized but do not tend to stay magnetized," and "hard" ones, "which do": permanent magnets are made from the hard kind, which is why one is far more likely to be steel than brass, copper, or aluminum, none of which is magnetic at all.
 
 -   :material-nail: **Temporary magnets**
 
@@ -123,7 +123,7 @@ In 1831, Michael Faraday found the reverse: a magnetic field can push a current,
 
 <figure markdown>
   ![Three scenes of a magnet and a coil connected to a meter. Moving the magnet into the coil swings the needle one way. Holding the magnet still gives no reading. Pulling it out swings the needle the other way.](images/magnetism/induction.svg){ width="760" }
-  <figcaption>Motion, not presence: only a changing field induces a voltage.</figcaption>
+  <figcaption>Change, not presence: only a changing field induces a voltage.</figcaption>
 </figure>
 
 Induction is what makes a generator work. [AC vs DC](ac_dc.md#where-ac-comes-from-the-generator) showed a loop turning between magnet poles: the field through the loop keeps changing as it turns, so a voltage keeps being induced, first one way and then the other. That's alternating current.
@@ -161,14 +161,14 @@ A transformer can't create energy, so stepping the voltage down must step the cu
 
 The 10 : 1 transformer above delivers 12 V at 5 A to its load while drawing only 0.5 A at 120 V from the wall. That's why a transformer's size is set by the power it handles, and why its rating is given in volt-amperes (VA), the product of its voltage and current.
 
-The same trade changes how a load looks from the other side. The 2.4 Ω load on the secondary draws 0.5 A at 120 V from the primary, so the wall sees 240 Ω: a hundred times more, the turns ratio squared. Wikipedia states the rule: the load "referred to the primary circuit is equal to the turns ratio squared times the secondary circuit load impedance." Transformers use this to make a load look like the resistance a source wants to drive, which is how audio amplifiers drive loudspeakers and how radio antennas are matched to their cables.
+The same trade changes how a load looks from the other side. The 2.4 Ω load on the secondary draws 0.5 A at 120 V from the primary, so the wall sees 240 Ω: a hundred times more, the turns ratio squared. That apparent resistance of a load seen through a transformer (or of anything carrying AC) is called its **impedance**. Wikipedia states the rule: the load "referred to the primary circuit is equal to the turns ratio squared times the secondary circuit load impedance." Transformers use this to make a load look like the resistance a source wants to drive, which is how audio amplifiers drive loudspeakers and how radio antennas are matched to their cables.
 
 #### Where the Losses Go
 
 Real transformers lose a little energy on the way through, as heat, in four ways:
 
 <figure markdown>
-  ![Four panels of transformer losses. Copper loss: the windings' own resistance heats with the current squared. Eddy currents: loops of current induced in the iron core, large in a solid core and cut by a laminated stack of thin sheets. Hysteresis: energy spent re-magnetising the core every half-cycle. Leakage flux: field that misses the other winding. Distribution transformers still run 98 to 99 percent efficient.](images/magnetism/transformer_losses.svg){ width="760" }
+  ![Four panels of transformer losses. Copper loss: the windings' own resistance heats with the current squared. Eddy currents: loops of current induced in the iron core, large in a solid core and cut by a laminated stack of thin sheets. Hysteresis: energy spent re-magnetizing the core every half-cycle. Leakage flux: field that misses the other winding. Distribution transformers still run 98 to 99 percent efficient.](images/magnetism/transformer_losses.svg){ width="760" }
   <figcaption>Every loss ends as heat, which is why a working transformer is warm.</figcaption>
 </figure>
 

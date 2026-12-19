@@ -32,7 +32,7 @@ In 1827, the German physicist Georg Ohm published the result of careful experime
 
     Any one of the three can be found from the other two.
 
-Older textbooks and the Canadian amateur radio exam write voltage as **E**, for electromotive force ([Voltage](voltage.md#other-names-for-voltage)), so the same law appears there as E = I × R and R = E ÷ I.
+Older textbooks and the Canadian amateur radio Basic exam (which [Exploring Radio](https://radio.bradpenney.io/start_here/) maps to this site's articles) write voltage as **E**, for electromotive force ([Voltage](voltage.md#other-names-for-voltage)), so the same law appears there as E = I × R and R = E ÷ I.
 
 [Resistance and Conductance](resistance.md) defined the ohm as the resistance that lets 1 V push 1 A. Ohm's Law is that definition put to work: once a part's resistance is known, it predicts the current for any voltage.
 
@@ -184,7 +184,7 @@ Every watt a resistor or a wire dissipates turns into heat, and the squared form
 The same squares make mains voltage brutal on small resistances. By P = V²/R, a 10 Ω resistor connected across a 120 V outlet would try to turn 1,440 W into heat, as much as a space heater, inside a part the size of a grain of rice.
 
 !!! danger "Never Connect Components to Mains"
-    Parts sized for a 5 V or 9 V circuit can dissipate hundreds of times their rating on a 120 V outlet, and fail violently. Every project on this site runs from batteries or USB.
+    Parts sized for a 5 V or 9 V circuit can dissipate hundreds of times their rating on a 120 V outlet, and fail violently. Every project on this site runs at low voltage, from batteries, USB, or a bench power supply.
 
 ---
 
@@ -201,7 +201,7 @@ The same squares make mains voltage brutal on small resistances. By P = V²/R, a
 
 ??? question "2. Sizing an LED Resistor"
 
-    A red LED (about 2 V) should run at 15 mA from a 5 V supply. What resistor does it need, which E12 value would you choose, and is a ¼ W resistor enough?
+    A red LED (about 2 V) should run at 15 mA from a 5 V supply. What resistor does it need, which E12 value (the standard series of resistor values from [Resistance and Conductance](resistance.md)) would you choose, and is a ¼ W resistor enough?
 
     ??? tip "Solution"
         The resistor takes 5 − 2 = 3 V, so \( R = 3 / 0.015 = 200\ \Omega \). The nearest E12 values are 180 Ω and 220 Ω; choosing 220 Ω keeps the current a little under target, at \( 3 / 220 \approx 13.6\ \text{mA} \). The resistor dissipates \( 3^2 / 220 \approx 41\ \text{mW} \), about 16% of ¼ W: plenty of headroom.

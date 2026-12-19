@@ -17,6 +17,8 @@ This article untangles them: what's physically on the board, what a microcontrol
 
 ## The Board Itself
 
+Before any wiring, it helps to know what's on the board and which parts matter.
+
 <figure markdown>
   ![An Arduino Uno on a yellow base wired to a breadboard holding three LEDs, four resistors, and a pushbutton, connected by coloured jumper wires.](images/digital_io_circuit.jpg){ width="600" }
   <figcaption>An Arduino Uno: the rectangular board on the left, connected to a breadboard circuit. This article is about the board itself, before anything is wired to it.</figcaption>
@@ -115,6 +117,8 @@ void loop() {
 
 `pinMode(3, OUTPUT)` and `digitalWrite(3, HIGH)` are function calls too: functions Arduino has already written, each told by the values in its parentheses which pin to act on and what to do. Each instruction ends with a semicolon `;`, which does the job of a full stop: "this instruction is complete." Leave one off and the sketch won't build.
 
+The code is only half of it: on the board, the LED connects to pin 3 *through a resistor* (220 Ω is typical), never straight to the pin. Without one, the LED draws far more current than it or the pin can take. [Why the Resistor Is Not Optional](digital_io.md#why-the-resistor-is-not-optional) works through the numbers.
+
 !!! tip "You'll see `// comments` in every code example"
     Text after `//` on a line is a **comment**: a note for a human reader that the board ignores completely. `pinMode(3, OUTPUT);      // pin 3 will drive the LED` runs exactly the same with or without that comment; it's there purely to explain the line to you.
 
@@ -156,7 +160,7 @@ void loop() {
 
     ??? tip "Solution"
 
-        No. `void` means "hands nothing back." A function whose entire purpose is to return a sum has an answer to give back to whatever called it — so it would be declared with the type of that answer instead of `void`. You won't need to write one of these yet, but recognising why `setup` and `loop` are `void` (they perform an action; they don't calculate an answer) is the useful part.
+        No. `void` means "hands nothing back." A function whose entire purpose is to return a sum has an answer to give back to whatever called it — so it would be declared with the type of that answer instead of `void`. You won't need to write one of these yet, but recognizing why `setup` and `loop` are `void` (they perform an action; they don't calculate an answer) is the useful part.
 
 ---
 
@@ -203,7 +207,7 @@ You know what's on the board and what a sketch's bare structure means. **[Digita
 **Official Documentation**
 
 - [Arduino — Introduction](https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/) — Arduino's own overview of the board and the ecosystem around it
-- [Arduino Language Reference](https://docs.arduino.cc/language-reference/) — every function available inside a sketch, organised by category
+- [Arduino Language Reference](https://docs.arduino.cc/language-reference/) — every function available inside a sketch, organized by category
 
 **Related Articles**
 

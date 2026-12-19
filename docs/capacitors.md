@@ -65,11 +65,11 @@ Three things decide a capacitor's capacitance, and they mirror the things that s
 Here A is the plate area in square metres, d the gap in metres, and ε₀ a constant of nature, 8.854 × 10⁻¹² farads per metre. Put real sizes in and the farad's scale becomes obvious:
 
 <figure markdown>
-  ![Four parallel-plate capacitors. Two 10 by 10 centimetre plates 1 millimetre apart in air give 89 picofarads. Doubling the area gives 177 picofarads, halving the gap gives 177 picofarads, and filling the gap with aluminium oxide, relative permittivity 9.6, gives 850 picofarads.](images/capacitors/what_sets_c.svg){ width="760" }
+  ![Four parallel-plate capacitors. Two 10 by 10 centimetre plates 1 millimetre apart in air give 89 picofarads. Doubling the area gives 177 picofarads, halving the gap gives 177 picofarads, and filling the gap with aluminum oxide, relative permittivity 9.6, gives 850 picofarads.](images/capacitors/what_sets_c.svg){ width="760" }
   <figcaption>Two plates the size of a coaster make 89 trillionths of a farad.</figcaption>
 </figure>
 
-So how does a can the size of a thumb hold 100 µF? By pushing all three factors to extremes. An aluminium electrolytic capacitor uses aluminium foil coated with aluminium oxide (εr 9.6), and the oxide *is* the gap: about 1.4 nanometres thick for every volt it's rated to withstand. For a 16 V part that's roughly 22 nm, a few hundred atoms. Even so, 100 µF needs about 260 cm² of plate, so the foil is etched into a sponge-like surface many times its flat area and rolled up tight inside the can.
+So how does a can the size of a thumb hold 100 µF? By pushing all three factors to extremes. An aluminum **electrolytic** capacitor, named for the conducting liquid or paste (the electrolyte) that forms one of its plates, uses aluminum foil coated with aluminum oxide (εr 9.6), and the oxide *is* the gap: about 1.4 nanometres thick for every volt it's rated to withstand. For a 16 V part that's roughly 22 nm, a few hundred atoms. Even so, 100 µF needs about 260 cm² of plate, so the foil is etched into a sponge-like surface many times its flat area and rolled up tight inside the can.
 
 ### Energy: Half of Q × V
 
@@ -183,7 +183,7 @@ Every capacitor is two plates and a dielectric. What differs is the dielectric, 
 
     ---
 
-    **Dielectric:** tantalum pentoxide (εr about 27), giving more capacitance per cubic millimetre than aluminium.
+    **Dielectric:** tantalum pentoxide (εr about 27), giving more capacitance per cubic millimetre than aluminum.
 
     **Use:** compact, stable bulk capacitance. **Polarized**, and the marking runs the opposite way: a tantalum's stripe or + marks the *positive* lead.
 
@@ -233,7 +233,7 @@ Many multimeters have a capacitance range, marked with the capacitor symbol. The
 A capacitor's whole job is to keep its charge after the supply is gone, and that's exactly what makes the large ones dangerous.
 
 !!! danger "Large Capacitors Stay Charged"
-    A camera flash capacitor holds about 15 J at 300 V, and capacitors inside mains-powered equipment (microwave ovens, power supplies, televisions, amplifiers) can hold far more, for minutes or days after the equipment is unplugged. Wikipedia's flashtube article notes that shocks of around 1 J have been reported as lethal. Never open mains-powered equipment. On a high-voltage capacitor, discharge it through a resistor rated for the job (for the flash capacitor, a 10 kΩ, 5 W resistor gives a time constant of 3.3 s, so wait at least 20 s), then confirm 0 V with a meter. Never short it with a screwdriver: the current welds and spatters metal.
+    A camera flash capacitor holds about 15 J at 300 V, and capacitors inside mains-powered equipment (microwave ovens, power supplies, televisions, amplifiers) can hold far more, for minutes or days after the equipment is unplugged. Wikipedia's flashtube article notes that shocks of around 1 J have been reported as lethal. Never open mains-powered equipment. On a high-voltage capacitor, discharge it through a resistor rated for the job (for the flash capacitor, a 22 kΩ, 5 W resistor: at the first instant it takes 300² ÷ 22,000 ≈ 4.1 W, inside its rating, and the time constant of 22 kΩ × 330 µF ≈ 7.3 s means waiting at least 40 s), then confirm 0 V with a meter. Never short it with a screwdriver: the current welds and spatters metal.
 
 On a hobby bench the hazard is to the part rather than to you.
 

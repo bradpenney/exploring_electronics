@@ -1,7 +1,7 @@
 ---
 date: "2026-10-05 05:00"
 title: "Soldering: Making Joints That Last"
-description: "How soldering works: solder bonds only to clean, hot metal. Heating the parts, flux, choosing solder and temperature, judging a joint, desoldering, and fume and lead safety."
+description: "How soldering works: solder bonds only to clean, hot metal. Heating the parts, flux, choosing solder and temperature, judging a joint, and fume and lead safety."
 ---
 
 # Soldering
@@ -71,7 +71,7 @@ The solder decides the minimum temperature:
 | Solder | Melts at | Notes |
 |---|---|---|
 | Sn63/Pb37 (63% tin, 37% lead) | 183 °C | eutectic: solid to liquid at one temperature, the lowest of the tin-lead alloys |
-| Sn60/Pb40 | 188 °C | passes through a pasty range while cooling |
+| Sn60/Pb40 | 183–188 °C | pasty in between: starts to melt at 183 °C, fully liquid at 188 °C |
 | SAC (tin-silver-copper), lead-free | 217 °C | joints cool dull; needs a hotter iron |
 
 (Melting points from [Solder](https://en.wikipedia.org/wiki/Solder) on Wikipedia.)
@@ -85,7 +85,7 @@ A **eutectic** alloy like Sn63/Pb37 goes from liquid to solid at a single temper
   <figcaption>The iron runs well above the solder's melting point, because the parts soak up heat as fast as the tip delivers it.</figcaption>
 </figure>
 
-A **temperature-controlled** iron holds its tip at a set temperature as joints draw heat from it. A common hobby station, Hakko's FX-888D, sets from 200 °C to 480 °C, holds its setting to ±1 °C at idle, and ships set to 399 °C ([Hakko FX-888D manual](https://cdn.sparkfun.com/datasheets/Tools/fx888d.pdf)). The tip has to run well above the solder's melting point because a pad and lead pull heat away the moment it touches them.
+A **temperature-controlled** iron holds its tip at a set temperature as joints draw heat from it. A common hobby station, Hakko's FX-888D, sets from 200 °C to 480 °C, holds its setting to ±1 °C at idle, and ships set to 399 °C ([Hakko FX-888D manual](https://cdn.sparkfun.com/datasheets/Tools/fx888d.pdf)). That's a factory starting point, not a recommendation for small joints. The tip has to run well above the solder's melting point because a pad and lead pull heat away the moment it touches them.
 
 Higher isn't better, though. The UK Health and Safety Executive's guide to [solder flux fume](https://www.hse.gov.uk/pubns/indg249.pdf) notes that "fume levels can triple between 250–400°C." A practical rule: use the lowest setting that melts solder on a joint promptly, and raise it only for big pads, thick wires, or lead-free solder. A larger tip delivers more heat at the same temperature, which is often a better fix than turning the dial up.
 
@@ -288,7 +288,7 @@ Soldering's hazards are heat, fume, and lead. All three are easy to manage once 
 
 ## What's Next
 
-A soldered circuit is only as good as its first power-up. **[Bench Power Supplies](bench_power_supply.md)** shows how a current limit turns a soldering mistake, like a bridge between two pads, into a CC lamp instead of smoke.
+A soldered circuit is only as good as its first power-up. **[Bench Power Supplies](bench_power_supply.md)** shows how a current limit turns a soldering mistake, like a bridge between two pads, into a CC (constant-current) lamp instead of smoke.
 
 ---
 

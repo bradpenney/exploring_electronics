@@ -38,7 +38,7 @@ The sketch below starts from a **baseline** instead: the normal reading you meas
   <figcaption>The sketch checks from the bottom up, and the first band that matches decides how many LEDs light.</figcaption>
 </figure>
 
-Each `else if` runs only when every test before it has failed, which is what keeps the ladder from lighting the wrong stage. Because each test is "less than", the order matters: check the widest band first and every cool reading matches it immediately.
+Each `else if` runs only when every test before it has failed, which is what keeps the ladder from lighting the wrong stage. Because each test is "less than", the order matters: the lowest threshold has to be tested first. Put a higher one at the front and every cool reading matches it immediately (Practice 1 shows exactly what goes wrong).
 
 ---
 
@@ -46,7 +46,7 @@ Each `else if` runs only when every test before it has failed, which is what kee
 
 <figure markdown>
   ![The same Arduino and MCP9700A breadboard from the previous article, with three red LEDs wired to pins 4, 5, and 6 through their own resistors.](images/temp_sensor_circuit.jpg){ width="600" }
-  <figcaption>The same board from [Reading an Analog Sensor](analog_input.md): the three LEDs on pins D4, D5, and D6 that sat unused there are what this article's code drives.</figcaption>
+  <figcaption>The same board from <a href="../analog_input/">Reading an Analog Sensor</a>: the three LEDs on pins D4, D5, and D6 that sat unused there are what this article's code drives.</figcaption>
 </figure>
 
 <figure markdown>
@@ -59,6 +59,8 @@ Each LED branch is the output circuit from [Digital Pins](digital_io.md). What's
 ---
 
 ## The Code
+
+The sketch reads the temperature, works out how far it is above the baseline, and lights one LED for each band climbed.
 
 ``` cpp title="Stage LEDs by distance from baseline" linenums="1"
 const int sensorPin = A0;
@@ -125,6 +127,8 @@ Power the circuit and let it settle for a few seconds: all three LEDs should be 
 
     **The wrong number of LEDs lights:** check that the `else if` chain is intact and hasn't been rewritten as separate `if` statements. Separate `if`s each run independently, so a cool reading satisfies every `<` test and the last block to run decides what lights. The wiring is fine; the logic isn't.
 
+    **An LED flickers on and off:** the reading is sitting right on a band edge. The ADC's steps are about half a degree apart, and a little electrical noise makes the reading hop between the two steps either side of the threshold, so the stage switches every loop. The standard fix is **hysteresis**: a stage turns on at one temperature and off only at a slightly lower one (on at `+4`, off below `+3.5`, say), the same trick a home thermostat uses so the furnace doesn't click on and off every few seconds. It needs the sketch to remember the current stage, which this simple ladder doesn't do.
+
     **One LED never lights:** isolate it. Swap its wiring with LED 1's and retest. A dead LED or a bad resistor connection is more common than a code bug at this stage.
 
 ---
@@ -161,7 +165,7 @@ Power the circuit and let it settle for a few seconds: all three LEDs should be 
 
     ??? tip "Solution"
 
-        Read the sensor in `setup()`, which runs once at power-up, and use that as the baseline. Averaging several readings smooths out the ADC's half-degree steps:
+        Read the sensor in `setup()`, which runs once at power-up, and use that as the baseline. Averaging several readings reduces the effect of electrical noise, so one unlucky sample doesn't set the baseline. (It can't add resolution to a perfectly steady reading: twenty identical readings average to the same half-degree step.)
 
         ``` cpp title="Measure the baseline at power-up" linenums="1"
         float baselineTemp;   // no longer a fixed constant
