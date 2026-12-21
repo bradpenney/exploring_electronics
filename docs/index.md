@@ -80,7 +80,7 @@ This site teaches electronics from the atom up, with numbers from real datasheet
 
     ---
 
-    Make an Arduino sense the world and react to it, from a blinking LED to a temperature monitor.
+    Make an Arduino sense the world and react to it, from a blinking LED to a temperature sensor that lights a ladder of warning LEDs.
 
     [:octicons-arrow-right-24: Explore Microcontrollers](microcontrollers.md)
 
