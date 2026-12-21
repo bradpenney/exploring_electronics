@@ -38,4 +38,4 @@ build-backend = "poetry.core.masonry.api"
 optional = true
 
 [tool.poetry.group.anki.dependencies]
-exploring-toolkit = { git = "https://github.com/bradpenney/exploring_toolkit.git", tag = "v0.2.0" }
+exploring-toolkit = { git = "https://github.com/bradpenney/exploring_toolkit.git", tag = "v0.3.0" }

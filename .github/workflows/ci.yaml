@@ -33,6 +33,8 @@ jobs:
       - run: poetry install --with anki
       # Fail before deploying if a card source changed without rebuilding its deck.
       - run: poetry run exploring-toolkit anki check .
-      # Fail if the network section is stale against the pinned toolkit's registry.
+      # Fail before deploying if the network section is stale, or a link to another site is broken.
       - run: poetry run exploring-toolkit network check .
+      - run: poetry run mkdocs build --strict
+      - run: poetry run exploring-toolkit links check site
       - run: poetry run mkdocs gh-deploy --force

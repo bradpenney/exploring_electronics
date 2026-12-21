@@ -480,8 +480,8 @@ files = [
 
 [[package]]
 name = "exploring-toolkit"
-version = "0.2.0"
-description = "Shared tooling for the exploring_* sites: per-article Anki decks and the network registry."
+version = "0.3.0"
+description = "Shared tooling for the exploring_* sites: per-article Anki decks, the network registry and its link check."
 optional = false
 python-versions = ">=3.11"
 groups = ["anki"]
@@ -495,8 +495,8 @@ sympy = "^1.13"
 [package.source]
 type = "git"
 url = "https://github.com/bradpenney/exploring_toolkit.git"
-reference = "v0.2.0"
-resolved_reference = "42f0cbd3ea1f446640c84c724f4a60d48646f0b8"
+reference = "v0.3.0"
+resolved_reference = "83c0ba9544247b402ee6cdda1a3ba85db929938d"
 
 [[package]]
 name = "filelock"
@@ -1707,4 +1707,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.11.12"
-content-hash = "e62ba946ee9992b7f1c0f71d98d2bf638a3d1c87147d35d598652352c90c36b8"
+content-hash = "f1682c16908423b83c189ee1164b59489c3e6cce274a3d17ddb0e620e9f8be1c"
