@@ -27,9 +27,9 @@ Each `circuits/<name>.py` becomes `docs/images/schematics/<name>.svg`.
 
 1. Create `circuits/<name>.py` with a `build(path)` function (copy an existing
    one as a template).
-2. Build **every** drawing through `dark_drawing()` from `style.py` — never use
-   `schemdraw.Drawing` directly, or it renders black-on-white and looks broken
-   on the dark theme.
+2. Build **every** drawing through `site_drawing()` from `style.py` — never use
+   `schemdraw.Drawing` directly. It draws in warm ink for the site's light
+   maker theme and keeps every colour decision in one file.
 3. Run the build command above.
 4. **Check it's electrically correct, not just visually tidy.** schemdraw draws
    exactly what you tell it and performs no electrical check, so verify by eye:

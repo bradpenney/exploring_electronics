@@ -8,6 +8,8 @@ perspective projector. Every page generator imports from here.
 import math
 from xml.sax.saxutils import escape
 
+from relight import fill_colour as relight_fill, relight  # light-palette pass for the maker theme (Brad, 2026-12-21)
+
 TEXT = "#e6e6e6"
 MUTED = "#a0aec0"
 AMBER = "#f59e0b"
@@ -108,17 +110,18 @@ def cyl_gradient(gid, color, vertical=False):
 def box3d(x, y, w, d, h, color, shadow=True):
     """Isometric box; (x, y) is the front-bottom-left corner. Returns SVG parts."""
     dx, dy = d * 0.7, -d * 0.45
+    color = relight_fill(color, (0, 0, w, h))   # shade the light-theme colour, so all faces agree
     out = []
     if shadow:
         out.append(f'<ellipse cx="{x + w / 2 + dx / 2:.1f}" cy="{y + 5:.1f}" rx="{w / 2 + dx / 2 + 6:.1f}" '
                    f'ry="{max(5, d * 0.18):.1f}" fill="#000" fill-opacity="0.4"/>')
     out += [
         f'<polygon points="{x:.1f},{y - h:.1f} {x + w:.1f},{y - h:.1f} {x + w + dx:.1f},{y - h + dy:.1f} '
-        f'{x + dx:.1f},{y - h + dy:.1f}" fill="{shade(color, 0.3)}"/>',
+        f'{x + dx:.1f},{y - h + dy:.1f}" fill="{shade(color, 0.3)}" data-shade="1"/>',
         f'<rect x="{x:.1f}" y="{y - h:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{color}"/>',
         f'<rect x="{x:.1f}" y="{y - h:.1f}" width="{w:.1f}" height="{h:.1f}" fill="url(#gloss)" opacity="0.6"/>',
         f'<polygon points="{x + w:.1f},{y:.1f} {x + w:.1f},{y - h:.1f} {x + w + dx:.1f},{y - h + dy:.1f} '
-        f'{x + w + dx:.1f},{y + dy:.1f}" fill="{shade(color, -0.45)}"/>',
+        f'{x + w + dx:.1f},{y + dy:.1f}" fill="{shade(color, -0.45)}" data-shade="1"/>',
     ]
     return out
 
@@ -153,5 +156,5 @@ def render_all(figures, out_dir):
     """Write every figure in {name: fn} to out_dir."""
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, fn in figures.items():
-        (out_dir / name).write_text(fn())
+        (out_dir / name).write_text(relight(fn()))
         print("wrote", out_dir / name)

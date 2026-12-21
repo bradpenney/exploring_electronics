@@ -6,7 +6,7 @@ layout as symbol_reference.py. Used in docs/reading_schematics.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing, LABEL
+from style import site_drawing, LABEL
 
 SYMBOLS = [
     (lambda: elm.ResistorIEC().right().length(1.8), "Resistor (IEC style)"),
@@ -26,7 +26,7 @@ CELL_H = 3.2
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         for i, (factory, name) in enumerate(SYMBOLS):
             col = i % COLS
             row = i // COLS

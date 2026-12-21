@@ -23,14 +23,14 @@
 <circle cx="330.0" cy="205.9" r="6.1" fill="url(#eball)" opacity="0.45"/>
 <circle cx="171.6" cy="179.1" r="6.1" fill="url(#eball)" opacity="0.45"/>
 <circle cx="300.2" cy="355.6" r="6.2" fill="url(#eball)" opacity="0.45"/>
-<circle cx="245" cy="230" r="192" fill="url(#shell)" stroke="#a0aec0" stroke-opacity="0.45" stroke-width="1"/>
-<ellipse cx="245" cy="230" rx="192" ry="57.6" fill="none" stroke="#a0aec0" stroke-opacity="0.3" stroke-dasharray="3 5" transform="rotate(-18 245 230)"/>
-<circle cx="245" cy="230" r="138" fill="url(#shell)" stroke="#a0aec0" stroke-opacity="0.45" stroke-width="1"/>
-<ellipse cx="245" cy="230" rx="138" ry="41.4" fill="none" stroke="#a0aec0" stroke-opacity="0.3" stroke-dasharray="3 5" transform="rotate(-18 245 230)"/>
-<circle cx="245" cy="230" r="92" fill="url(#shell)" stroke="#a0aec0" stroke-opacity="0.45" stroke-width="1"/>
-<ellipse cx="245" cy="230" rx="92" ry="27.6" fill="none" stroke="#a0aec0" stroke-opacity="0.3" stroke-dasharray="3 5" transform="rotate(-18 245 230)"/>
-<circle cx="245" cy="230" r="52" fill="url(#shell)" stroke="#a0aec0" stroke-opacity="0.45" stroke-width="1"/>
-<ellipse cx="245" cy="230" rx="52" ry="15.6" fill="none" stroke="#a0aec0" stroke-opacity="0.3" stroke-dasharray="3 5" transform="rotate(-18 245 230)"/>
+<circle cx="245" cy="230" r="192" fill="url(#shell)" stroke="#9c8764" stroke-opacity="0.45" stroke-width="1"/>
+<ellipse cx="245" cy="230" rx="192" ry="57.6" fill="none" stroke="#9c8764" stroke-opacity="0.3" stroke-dasharray="3 5" transform="rotate(-18 245 230)"/>
+<circle cx="245" cy="230" r="138" fill="url(#shell)" stroke="#9c8764" stroke-opacity="0.45" stroke-width="1"/>
+<ellipse cx="245" cy="230" rx="138" ry="41.4" fill="none" stroke="#9c8764" stroke-opacity="0.3" stroke-dasharray="3 5" transform="rotate(-18 245 230)"/>
+<circle cx="245" cy="230" r="92" fill="url(#shell)" stroke="#9c8764" stroke-opacity="0.45" stroke-width="1"/>
+<ellipse cx="245" cy="230" rx="92" ry="27.6" fill="none" stroke="#9c8764" stroke-opacity="0.3" stroke-dasharray="3 5" transform="rotate(-18 245 230)"/>
+<circle cx="245" cy="230" r="52" fill="url(#shell)" stroke="#9c8764" stroke-opacity="0.45" stroke-width="1"/>
+<ellipse cx="245" cy="230" rx="52" ry="15.6" fill="none" stroke="#9c8764" stroke-opacity="0.3" stroke-dasharray="3 5" transform="rotate(-18 245 230)"/>
 <circle cx="247.0" cy="228.1" r="5.2" fill="url(#neutron)"/>
 <circle cx="241.9" cy="232.5" r="5.2" fill="url(#neutron)"/>
 <circle cx="245.7" cy="238.9" r="5.2" fill="url(#neutron)"/>
@@ -111,18 +111,18 @@
 <circle cx="169.1" cy="206.4" r="7.1" fill="url(#eball)" opacity="1.0"/>
 <circle cx="314.3" cy="236.3" r="7.2" fill="url(#eball)" opacity="1.0"/>
 <line x1="141.6" y1="92.8" x2="478" y2="66" stroke="#f59e0b" stroke-width="1.5" marker-start="url(#arrow)"/>
-<text x="484.0" y="62.0" font-size="17" fill="#fbbf24" text-anchor="start" font-weight="bold">1 valence electron</text>
-<text x="484.0" y="84.0" font-size="14" fill="#e6e6e6" text-anchor="start" font-weight="normal">far from the nucleus,</text>
-<text x="484.0" y="103.0" font-size="14" fill="#e6e6e6" text-anchor="start" font-weight="normal">screened by 28 others,</text>
-<text x="484.0" y="122.0" font-size="14" fill="#e6e6e6" text-anchor="start" font-weight="normal">loosely held</text>
-<text x="484.0" y="168.0" font-size="14" fill="#a0aec0" text-anchor="start" font-weight="normal">Nucleus: 29 protons</text>
-<text x="484.0" y="187.0" font-size="14" fill="#a0aec0" text-anchor="start" font-weight="normal">and 35 neutrons</text>
-<text x="484.0" y="260.0" font-size="15" fill="#e6e6e6" text-anchor="start" font-weight="bold">The same ending, three metals:</text>
-<text x="484.0" y="292.0" font-size="14" fill="#a0aec0" text-anchor="start" font-weight="normal">Copper (29)</text>
-<text x="574" y="292" font-size="14" fill="#e6e6e6">2 · 8 · 18 · <tspan fill="#fbbf24" font-weight="bold">1</tspan></text>
-<text x="484.0" y="322.0" font-size="14" fill="#a0aec0" text-anchor="start" font-weight="normal">Silver (47)</text>
-<text x="574" y="322" font-size="14" fill="#e6e6e6">2 · 8 · 18 · 18 · <tspan fill="#fbbf24" font-weight="bold">1</tspan></text>
-<text x="484.0" y="352.0" font-size="14" fill="#a0aec0" text-anchor="start" font-weight="normal">Gold (79)</text>
-<text x="574" y="352" font-size="14" fill="#e6e6e6">2 · 8 · 18 · 32 · 18 · <tspan fill="#fbbf24" font-weight="bold">1</tspan></text>
-<text x="245.0" y="450.0" font-size="13" fill="#a0aec0" text-anchor="middle" font-weight="normal">Shells, nucleus outward: 2, 8, 18, 1 electrons (not to scale)</text>
+<text x="484.0" y="62.0" font-size="17" fill="#8e6703" text-anchor="start" font-weight="bold">1 valence electron</text>
+<text x="484.0" y="84.0" font-size="14" fill="#7a6a4e" text-anchor="start" font-weight="normal">far from the nucleus,</text>
+<text x="484.0" y="103.0" font-size="14" fill="#7a6a4e" text-anchor="start" font-weight="normal">screened by 28 others,</text>
+<text x="484.0" y="122.0" font-size="14" fill="#7a6a4e" text-anchor="start" font-weight="normal">loosely held</text>
+<text x="484.0" y="168.0" font-size="14" fill="#7d6c50" text-anchor="start" font-weight="normal">Nucleus: 29 protons</text>
+<text x="484.0" y="187.0" font-size="14" fill="#7d6c50" text-anchor="start" font-weight="normal">and 35 neutrons</text>
+<text x="484.0" y="260.0" font-size="15" fill="#7a6a4e" text-anchor="start" font-weight="bold">The same ending, three metals:</text>
+<text x="484.0" y="292.0" font-size="14" fill="#7d6c50" text-anchor="start" font-weight="normal">Copper (29)</text>
+<text x="574" y="292" font-size="14" fill="#7a6a4e">2 · 8 · 18 · <tspan fill="#8e6703" font-weight="bold">1</tspan></text>
+<text x="484.0" y="322.0" font-size="14" fill="#7d6c50" text-anchor="start" font-weight="normal">Silver (47)</text>
+<text x="574" y="322" font-size="14" fill="#7a6a4e">2 · 8 · 18 · 18 · <tspan fill="#8e6703" font-weight="bold">1</tspan></text>
+<text x="484.0" y="352.0" font-size="14" fill="#7d6c50" text-anchor="start" font-weight="normal">Gold (79)</text>
+<text x="574" y="352" font-size="14" fill="#7a6a4e">2 · 8 · 18 · 32 · 18 · <tspan fill="#8e6703" font-weight="bold">1</tspan></text>
+<text x="245.0" y="450.0" font-size="13" fill="#7d6c50" text-anchor="middle" font-weight="normal">Shells, nucleus outward: 2, 8, 18, 1 electrons (not to scale)</text>
 </svg>

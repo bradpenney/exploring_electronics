@@ -5,11 +5,11 @@ Used in docs/batteries.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         # series: cells stacked + to -, total 3 V
         b1 = d.add(elm.BatteryCell().up().reverse().label("1.5 V", loc="bottom"))
         d.add(elm.BatteryCell().up().reverse().label("1.5 V", loc="bottom"))

@@ -22,6 +22,8 @@ from xml.sax.saxutils import escape
 import random
 from pathlib import Path
 
+from relight import relight  # light-palette pass for the maker theme (Brad, 2026-12-21)
+
 OUT = Path(__file__).resolve().parent.parent / "docs" / "images" / "conductors"
 
 TEXT = "#e6e6e6"
@@ -776,7 +778,7 @@ FIGURES = {
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in FIGURES.items():
-        (OUT / name).write_text(fn())
+        (OUT / name).write_text(relight(fn()))
         print("wrote", OUT / name)
 
 

@@ -6,11 +6,11 @@ pin is only measuring a voltage, not driving current through anything.
 import schemdraw.elements as elm
 from schemdraw.elements.intcircuits import IcPin
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         ic = d.add(
             elm.Ic(
                 pins=[

@@ -5,11 +5,11 @@ drops about 0.9 V); reversed, it blocks. Used in docs/diodes_and_leds.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         bat = d.add(elm.Battery().up().reverse().label("13.8 V"))
         d.add(elm.Diode().right().label("1N5400"))
         d.add(elm.Line().right(1))

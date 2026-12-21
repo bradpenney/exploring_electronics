@@ -5,11 +5,11 @@ in docs/essential/reading_schematics.md: a 5V battery drives current through a
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         # .reverse() puts the long (+) plate at the top so the positive terminal
         # feeds the top wire — forward-biasing the LED, which is drawn pointing down.
         bat = d.add(elm.Battery().up().reverse().label("5V"))

@@ -6,11 +6,11 @@ Used in docs/capacitors.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         bat = d.add(elm.Battery().up().reverse().label("9 V"))
         d.add(elm.Switch().right().label("switch"))
         d.add(elm.Resistor().right().label("10 kΩ"))

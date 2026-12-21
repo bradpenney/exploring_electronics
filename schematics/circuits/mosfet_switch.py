@@ -6,11 +6,11 @@ Used in docs/transistors.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         q = d.add(elm.NFet(bulk=False).reverse().label("IRLZ44N", loc="right"))
         d.add(elm.Line().at(q.gate).left(1.0))
         g = d.add(elm.Dot())

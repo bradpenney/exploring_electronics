@@ -6,11 +6,11 @@ the worst-case current. Used in docs/tools/bench_power_supply.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         d.config(margin=0.8)  # the long labels sit past the wires
         src = d.add(elm.SourceV().up().label("bench supply\nset: 5 V\nlimit: 100 mA", loc="top", ofst=0.3))
         d.add(elm.Line().right(1))

@@ -7,11 +7,11 @@ Used in docs/serial_communication.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         uno = d.add(elm.Ic(pins=[elm.IcPin(name="TX", side="right", slot="3/3"),
                                  elm.IcPin(name="GND", side="right", slot="2/3"),
                                  elm.IcPin(name="RX", side="right", slot="1/3")],

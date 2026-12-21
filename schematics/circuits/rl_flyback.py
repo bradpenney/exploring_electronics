@@ -6,11 +6,11 @@ coil's current somewhere to go when the switch opens. Used in docs/inductors.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         bat = d.add(elm.Battery().up().reverse().label("12 V"))
         d.add(elm.Switch().right().label("switch"))
         d.add(elm.Line().right(0.6))

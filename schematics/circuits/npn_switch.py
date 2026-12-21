@@ -5,11 +5,11 @@ flyback diode across the fan. Used in docs/transistors.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         q = d.add(elm.BjtNpn(circle=True).label("P2N2222A", loc="right"))
         d.add(elm.Resistor().at(q.base).left().label("270 Ω"))
         d.add(elm.Dot(open=True).label("Arduino pin", loc="left"))

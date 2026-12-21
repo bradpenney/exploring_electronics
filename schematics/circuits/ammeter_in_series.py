@@ -5,11 +5,11 @@ whole current flows through it. Used in docs/current.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         bat = d.add(elm.Battery().up().reverse().label("9 V"))
         d.add(elm.MeterA().right())
         d.add(elm.Resistor().right().label("330 Ω"))

@@ -7,11 +7,11 @@ the point is the shape. Used in docs/vacuum_tubes.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         # symbol reference
         dio = d.add(elm.TubeDiode(heater=True).at((0, 0)).label("diode", loc="bottom", ofst=0.6))
         d.add(elm.Label().at(dio.anode).label("plate", loc="top"))

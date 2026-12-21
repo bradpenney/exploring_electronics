@@ -7,11 +7,11 @@ Used in docs/voltage_regulators.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         bat = d.add(elm.Battery().up().reverse().label("12 V"))
         d.add(elm.Line().right(0.5))
         d.add(elm.Switch().right().label("switch\n150 kHz"))

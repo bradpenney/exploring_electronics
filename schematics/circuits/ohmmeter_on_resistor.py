@@ -5,11 +5,11 @@ own small test current. Used in docs/resistance.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         r = d.add(elm.Resistor().right().label("330 Ω"))
         d.add(elm.Line().down(1.5))
         d.add(elm.MeterOhm().left().tox(r.start))

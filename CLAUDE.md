@@ -525,7 +525,7 @@ docs/images/schematics/<name>.svg   # generated output (committed, served)
 **Add a schematic:**
 
 1. Create `circuits/<name>.py` with a `build(path)` function (copy an existing circuit as a template).
-2. Build EVERY drawing through `dark_drawing()` from `style.py` — never `schemdraw.Drawing` directly, or it renders black-on-white and looks broken on the slate theme.
+2. Build EVERY drawing through `site_drawing()` from `style.py` — never `schemdraw.Drawing` directly. It draws in warm ink (`#2b2417`) for the light maker theme (2026-12-21), and keeps every schematic's colours in one place.
 3. Regenerate: `poetry run python schematics/build.py`
 4. Reference it in an article inside a `<figure markdown>` block, e.g. `![alt](../images/schematics/<name>.svg){ width="500" }`.
 

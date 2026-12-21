@@ -6,11 +6,11 @@ VREF are 5 V. Used in docs/spi.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         uno = d.add(elm.Ic(pins=[elm.IcPin(name="13 SCK", side="right", slot="4/4"),
                                  elm.IcPin(name="11 COPI", side="right", slot="3/4"),
                                  elm.IcPin(name="12 CIPO", side="right", slot="2/4"),

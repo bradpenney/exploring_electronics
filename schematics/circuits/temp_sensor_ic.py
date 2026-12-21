@@ -7,11 +7,11 @@ enters the picture.
 import schemdraw.elements as elm
 from schemdraw.elements.intcircuits import IcPin
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         d.add(
             elm.Ic(
                 pins=[

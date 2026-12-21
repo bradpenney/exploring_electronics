@@ -7,7 +7,7 @@ Used in docs/magnetism.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def _leads(d, t, right_pins):
@@ -21,7 +21,7 @@ def _leads(d, t, right_pins):
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         d.config(margin=0.6)
         iso = d.add(elm.Transformer(t1=4, t2=4, core=True).at((0, 0)))
         _leads(d, iso, (iso.s1, iso.s2))

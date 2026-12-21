@@ -7,11 +7,11 @@ from pathlib import Path
 
 import schemdraw.elements as elm
 
-from style import STROKE, dark_drawing
+from style import STROKE, site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         br = d.add(elm.Rectifier(fill=STROKE).color(STROKE))
         # transformer secondary feeds the bridge's two AC corners
         d.add(elm.Line().at(br.N).up(0.8))

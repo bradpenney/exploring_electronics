@@ -5,7 +5,7 @@ through 4.7 kilohms, shared by two MCP9808 temperature sensors at addresses
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def _sensor(d, x, y, label):
@@ -15,7 +15,7 @@ def _sensor(d, x, y, label):
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         uno = d.add(elm.Ic(pins=[elm.IcPin(name="SDA (A4)", side="right", slot="2/2"),
                                  elm.IcPin(name="SCL (A5)", side="right", slot="1/2")],
                            size=(2.6, 2.4)).label("Arduino Uno", loc="top"))

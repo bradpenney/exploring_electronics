@@ -7,11 +7,11 @@ Used in docs/resistor_types.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         # potentiometer divider
         bat = d.add(elm.Battery().up().reverse().label("5 V"))
         d.add(elm.Line().right(3.5))

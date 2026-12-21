@@ -6,11 +6,11 @@ and LED in a branch are in series; the two branches are in parallel. Mirrors the
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         # .reverse() puts the long (+) plate at the top so the positive terminal
         # feeds the top wire, forward-biasing the downward-drawn LEDs.
         bat = d.add(elm.Battery().up().reverse().label("5V"))

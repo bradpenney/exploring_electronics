@@ -7,11 +7,11 @@ floating.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         d.add(elm.Dot(open=True).label("5 V", loc="top"))
         d.add(elm.Button().down().label("Pushbutton", loc="left"))
         node = d.add(elm.Dot())

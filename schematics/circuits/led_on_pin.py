@@ -5,11 +5,11 @@ ground. Driving the pin HIGH lights the LED; LOW turns it off.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         # The pin is the source: an open terminal labelled as the GPIO pin.
         d.add(elm.Dot(open=True).label("Pin D3 (OUTPUT)", loc="left"))
         d.add(elm.Resistor().down().label("220 Ω"))

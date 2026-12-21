@@ -5,7 +5,7 @@ each other. Used in docs/essential/reading_schematics.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing, LABEL
+from style import site_drawing, LABEL
 
 
 def _cross(d, cx, cy, connected):
@@ -17,7 +17,7 @@ def _cross(d, cx, cy, connected):
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         _cross(d, 0, 0, connected=True)
         d.add(elm.Label().at((0, -2.4)).label("Connected", color=LABEL, fontsize=12))
 

@@ -4,11 +4,11 @@ the secondary. Turns ratio 10:1. Used in docs/magnetism.md.
 
 import schemdraw.elements as elm
 
-from style import dark_drawing
+from style import site_drawing
 
 
 def build(path):
-    with dark_drawing(file=str(path)) as d:
+    with site_drawing(file=str(path)) as d:
         xf = d.add(elm.Transformer(t1=10, t2=4, core=True).label("10 : 1", loc="top"))
         d.add(elm.Line().at(xf.p1).left(1.5))
         src = d.add(elm.SourceSin().down().toy(xf.p2).label("120 V AC", loc="top"))
